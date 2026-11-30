@@ -1,0 +1,15 @@
+# 3D: large downloaded/generated data
+3d/assets/
+3d/renders/
+3d/blend/*.blend1
+3d/blend/
+__pycache__/
+
+# web
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.vercel/
+*.log
