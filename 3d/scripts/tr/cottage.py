@@ -169,8 +169,8 @@ def _furnish(name, M, P, libs):
     _wicker_chair(f"{name}.lounge0", 2.72, 4.38, 200, M, P)
     geo.cylinder(f"{name}.lounge_table", 2.62, 3.72, FL + 0.5, FL + 0.53, 0.19, M["walnut"], **P)
     geo.cylinder(f"{name}.lounge_table_leg", 2.62, 3.72, FL, FL + 0.5, 0.03, M["walnut"], **P)
-    # wardrobe in dressing
-    box(f"{name}.wardrobe", 5.95, T + 0.02, FL, 7.45, T + 0.62, FL + 2.2, M["walnut"], bevel=0.01, **P)
+    # wardrobe in dressing, clear of the door D1 (y 0.45-1.35) so the room can be walked through
+    box(f"{name}.wardrobe", 6.45, T + 0.02, FL, 7.45, T + 0.62, FL + 2.2, M["walnut"], bevel=0.01, **P)
     # open kitchen (plan "pantry" 1.80 x 2.00): L-shaped counter, sink under KW2, hob, fridge
     ct = FL + 0.86
     box(f"{name}.k_rear", T, 4.4, FL, 2.0, D - T, ct, M["cabinet_white"], bevel=0.005, **P)
