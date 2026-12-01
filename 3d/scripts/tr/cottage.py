@@ -303,7 +303,7 @@ def _lights(name, M, P, cutaway):
     warm = (1.0, 0.74, 0.48)
     geo.area_light(f"{name}.L_bed", (3.95, 2.6, top - 0.05), 1.6, 160, warm, **P)
     geo.area_light(f"{name}.L_pantry", (1.1, 3.7, top - 0.05), 0.6, 60, warm, **P)
-    geo.area_light(f"{name}.L_toilet", (6.7, 3.4, top - 0.05), 0.6, 50, warm, **P)
+    geo.area_light(f"{name}.L_toilet", (6.7, 3.4, top - 0.05), 0.8, 190, warm, **P)  # slate walls absorb: keep the bathroom bright
     geo.area_light(f"{name}.L_dress", (6.7, 0.9, top - 0.05), 0.4, 10, warm, **P)
     geo.spot_light(f"{name}.L_sitout", (1.0, 1.2, top - 0.05), 45, 90, warm, **P)
     # wall-washer on the stone pillar (graze from below)
