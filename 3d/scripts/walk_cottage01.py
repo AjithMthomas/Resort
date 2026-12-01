@@ -91,7 +91,7 @@ slide = bpy.data.objects["C01.SD1_slide"]
 walk.animate_value(slide, "location", 0, [(kf[15], 0.0), (kf[16], -1.15)])
 # eye adaptation: brighter indoors, back down on the pool deck
 if NIGHT and not DEPTH:   # night: open the eye outside, settle once inside under the lamps
-    walk.animate_exposure([(kf[6], 1.3), (kf[8], 0.7), (kf[16], 0.7), (kf[18], 1.2)])
+    walk.animate_exposure([(kf[6], 1.5), (kf[8], 0.7), (kf[16], 0.7), (kf[18], 1.2)])
 elif not DEPTH:
     walk.animate_exposure([(kf[6], 0.0), (kf[8], 0.1), (kf[16], 0.1), (kf[18], 0.0)])
 

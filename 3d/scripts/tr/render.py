@@ -54,7 +54,7 @@ def dusk_world(sun_elev_deg=4.0, sun_az_deg=250.0, sky_strength=0.35, sun_streng
     return ob
 
 
-def night_world(moon_dir=(-0.30, 0.92, 0.26), moon_strength=0.35, star_density=380.0):
+def night_world(moon_dir=(0.887, 0.358, 0.292), moon_strength=0.35, star_density=380.0):
     """Clear Wayanad night: deep blue sky with real stars (camera rays only, so they never add noise
     to the lighting), a visible moon in the direction of `moon_dir`, and cool moonlight from it."""
     from mathutils import Vector
