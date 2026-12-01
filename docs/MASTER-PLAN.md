@@ -13,6 +13,17 @@ This plan **supersedes** the original brief wherever the drawings say something 
 
 ---
 
+## 00. Client decisions (1 Dec 2026), which override everything below, §0 included
+
+| # | Decision | Replaces |
+|---|---|---|
+| D1 | The resort is at **Kenichira**, Wayanad. All copy says Kenichira (the permit's "Poothadi Panchayath" is the local body, not the place name). | §2 wording |
+| D2 | **Site layout:** the five cottages **and the reception** are on one side of the internal road. The common pool, tennis court, treehouse, kids' area and a small parking area are on the other side. | §3 diagram (reception, parking and treehouse positions) |
+| D3 | **Walk-through modes are Day and Night only.** Day: morning mist that lifts into sunlight with sun rays. No monsoon rain in the walk (the seasons stay as a separate section of the website). Night: lights on, a natural sky with moon and stars. Rooms must stay bright and clearly visible in both. | §12.2 day thirds |
+| D4 | **Blender frames appear only in the 3D scroll walk.** Other sections use Wayanad photographs and a floor plan drawn from the permit drawings. | — |
+| D5 | Explore uses a **live Google map** (route from the resort to each place). Kurumbalakotta and tribal heritage (En Ooru) are included. | §11 explore list |
+| D6 | Production is free and local: Cycles on the laptop, every 3rd frame + RIFE, run in the background under a memory/temperature guard. No paid render farm. | §6, §12.1 "rented cloud GPU" |
+
 ## 0. Client decisions (30 Nov 2026), which override everything below
 
 | # | Decision |

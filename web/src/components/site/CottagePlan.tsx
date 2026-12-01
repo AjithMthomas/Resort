@@ -14,15 +14,15 @@ export const ZONES: Record<"pool" | "garden", { id: Zone; name: string; d: strin
     { id: "bed", name: "Bedroom", d: "3.5 × 4.8 m, the bed facing the sliding glass" },
     { id: "kitchen", name: "Open kitchen", d: "L-shaped counter, hob, sink and fridge, open to the room" },
     { id: "dress", name: "Dressing", d: "Between the bedroom and the bathroom" },
-    { id: "bath", name: "Bathroom", d: "Step-free, slate walls" },
-    { id: "yard", name: "Private plunge pool", d: "4.2 × 2.4 m, walled, with a stone deck" },
+    { id: "bath", name: "Bathroom", d: "Accessible, with slate walls" },
+    { id: "yard", name: "Private plunge pool", d: "Walled, behind the bedroom glass, with a stone deck" },
   ],
   garden: [
     { id: "sitout", name: "Sit-out", d: "Two chairs under the roof, up three steps from the road" },
     { id: "bed", name: "Bedroom", d: "3.5 × 4.8 m, the bed facing the sliding glass" },
     { id: "kitchen", name: "Open kitchen", d: "L-shaped counter, hob, sink and fridge, open to the room" },
     { id: "dress", name: "Dressing", d: "Between the bedroom and the bathroom" },
-    { id: "bath", name: "Bathroom", d: "Step-free, slate walls" },
+    { id: "bath", name: "Bathroom", d: "Accessible, with slate walls" },
     { id: "yard", name: "Private walled garden", d: "Stone deck, two lounge chairs and a lawn" },
   ],
 };
