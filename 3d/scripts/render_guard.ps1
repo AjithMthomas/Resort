@@ -20,12 +20,14 @@ param(
 $blender = 'D:\Tools\blender-5.3.0-windows-x64\blender.exe'
 function Log($m) { "$(Get-Date -Format 'dd HH:mm:ss')  $m" | Out-File $Log -Append -Encoding utf8 }
 function FreeGB { [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB, 2) }
+function OnAC { try { $b = @(Get-CimInstance Win32_Battery -ErrorAction Stop); if (-not $b.Count) { return $true }; return ($b[0].BatteryStatus -ne 1) } catch { return $true } }   # 1 = running on battery
 function GpuTemp { try { [int](& nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits) } catch { 0 } }
 
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 # "-File" can deliver "240,300" as "240 300"; accept any separator (use ';' when launching)
 if ($Frames) { $all = @($Frames -split '[^0-9]+' | Where-Object { $_ } | ForEach-Object { [int]$_ }) }
 else { $all = for ($f = $Start; $f -le $End; $f += $Step) { $f } }
+$rendered = $false
 Log "guard start: $($all.Count) target frames ($($all[0])..$($all[-1])) -> $OutDir"
 
 while ($true) {
@@ -33,11 +35,12 @@ while ($true) {
   if ($pending.Count -eq 0) { Log 'all frames done'; break }
 
   # wait for safe conditions
-  while ((FreeGB) -lt $MinFreeGBToStart -or (GpuTemp) -gt $MaxStartTemp) {
-    Log "waiting: free RAM $(FreeGB) GB, GPU $(GpuTemp) C"
+  while ((FreeGB) -lt $MinFreeGBToStart -or (GpuTemp) -gt $MaxStartTemp -or -not (OnAC)) {
+    Log "waiting: free RAM $(FreeGB) GB, GPU $(GpuTemp) C, on charger: $(OnAC)"
     Start-Sleep -Seconds 60
   }
 
+  $rendered = $true
   $todo = $pending | Select-Object -First $Batch
   Log "batch: $($todo -join ',')  (remaining $($pending.Count))  free $(FreeGB) GB, GPU $(GpuTemp) C"
   $bargs = @('-b', '--factory-startup', '-t', "$Threads", '-P', $Script, '--', '--engine', 'cycles',
@@ -50,8 +53,8 @@ while ($true) {
   while (-not $p.HasExited) {
     Start-Sleep -Seconds 5
     $free = FreeGB; $t = GpuTemp
-    if ($free -lt $AbortFreeGB -or $t -ge $AbortTemp) {
-      Log "ABORT batch: free RAM $free GB, GPU $t C -> stopping Blender, cooling down"
+    if ($free -lt $AbortFreeGB -or $t -ge $AbortTemp -or -not (OnAC)) {
+      Log "ABORT batch: free RAM $free GB, GPU $t C, on charger: $(OnAC) -> stopping Blender, cooling down"
       Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
       $aborted = $true
       break
@@ -60,5 +63,14 @@ while ($true) {
   if ($aborted) { Start-Sleep -Seconds 180 } else { Start-Sleep -Seconds 20 }   # cool-down between batches
 }
 
-if ($After) { Log "running after-step: $After"; Invoke-Expression $After *>> $Log; Log 'after-step finished' }
+# the after-step (interpolate + encode) runs once per finished job; a restarted queue does not repeat it
+$marker = Join-Path $OutDir '.after_done'
+if ($After) {
+  if (-not $rendered -and (Test-Path $marker)) { Log 'after-step already done' }
+  else {
+    Log "running after-step: $After"; Invoke-Expression $After *>> $Log
+    if ($LASTEXITCODE -eq 0) { New-Item -ItemType File -Force $marker | Out-Null; Log 'after-step finished' }
+    else { Log "after-step FAILED (exit $LASTEXITCODE)" }
+  }
+}
 

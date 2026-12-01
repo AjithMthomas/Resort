@@ -1,11 +1,14 @@
 # Render queue: runs the jobs one after another through render_guard.ps1 (background, laptop-safe).
 # Resume-safe: re-running skips every frame that already exists.
+# one queue only: a second copy (scheduled task, watchdog) exits at once
+$mutex = New-Object System.Threading.Mutex($false, 'Local\ResortRenderQueue')
+if (-not $mutex.WaitOne(0)) { exit 0 }
 $g   = 'D:\MyFuture\Resort\3d\scripts\render_guard.ps1'
 $r   = 'D:\MyFuture\Resort\3d\renders\walk01'
 $web = 'D:\MyFuture\Resort\web\public\journey'
 $pw  = 'python -I D:\MyFuture\Resort\3d\scripts\produce_walk.py'
 $log = 'D:\MyFuture\Resort\3d\renders\guard.log'
-$safe = @('-MinFreeGBToStart', '2.3', '-AbortFreeGB', '0.5', '-MaxStartTemp', '72', '-AbortTemp', '90', '-Threads', '4')
+$safe = @('-MinFreeGBToStart', '2.3', '-AbortFreeGB', '0.5', '-MaxStartTemp', '62', '-AbortTemp', '87', '-Threads', '4')
 
 function Job($name, [string[]]$jobArgs) {
   "$(Get-Date -Format 'dd HH:mm:ss')  ===== JOB $name =====" | Out-File $log -Append -Encoding utf8
