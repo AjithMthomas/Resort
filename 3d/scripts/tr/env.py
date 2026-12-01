@@ -62,17 +62,17 @@ def cottage_test_scene():
     for i, (x, y) in enumerate(palm_spots):
         palm.place_palm(variants[i % 4], f"palm{i}", (x, y, 0), rng.uniform(0, 6.28), rng.uniform(0.9, 1.1), coll=env)
     # dense background shrubs beyond the compound wall
-    for name in ("island_tree_01", "island_tree_02", "tree_small_02"):
+    for name in ():
         p = ASSETS / "models" / name / f"{name}.gltf"
         if p.exists():
             libs[name] = geo.import_gltf_to_library(p, f"LIB_{name}")
-    trees = [k for k in ("island_tree_01", "island_tree_02", "tree_small_02") if k in libs]
+    trees = []  # heavy, non-Kerala broadleaf models dropped (memory); the backdrop is coconut palms
     for i in range(70):
         a = rng.uniform(0, 6.28); r = rng.uniform(16, 45)
         x, y = 4 + r * math.cos(a), 4 + r * math.sin(a)
         if y < -10 and abs(x - 4) < 14:
             continue  # keep the road-side view open
-        if rng.random() < 0.55:
+        if rng.random() < 0.55 or not trees:
             palm.place_palm(variants[i % 4], f"fpalm{i}", (x, y, 0), rng.uniform(0, 6.28), rng.uniform(0.9, 1.35), coll=env)
         elif trees:
             geo.instance(libs[trees[i % len(trees)]], f"ftree{i}", (x, y, 0), rng.uniform(0, 6.28), rng.uniform(1.0, 1.8), coll=env)

@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T08:16:06+00:00",
+  "title": "Design System: Tropical Retreat",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Action Green",
+        "canonical": "#00843f",
+        "tonalRamp": [
+          "#193426",
+          "#235d3e",
+          "#288b57",
+          "#28bd6f",
+          "#51d691",
+          "#8cd9b1",
+          "#c3e4d3",
+          "#eff6f2"
+        ]
+      },
+      "brand-dark": {
+        "role": "primary",
+        "displayName": "Action Green Deep",
+        "canonical": "#006a32",
+        "tonalRamp": [
+          "#193425",
+          "#235d3e",
+          "#288b56",
+          "#28bd6f",
+          "#51d690",
+          "#8cd9b0",
+          "#c3e4d3",
+          "#eff6f2"
+        ]
+      },
+      "heading": {
+        "role": "tertiary",
+        "displayName": "Heading Green",
+        "canonical": "#1a6b3c",
+        "tonalRamp": [
+          "#1a3224",
+          "#27593c",
+          "#2e8452",
+          "#32b468",
+          "#5ace8b",
+          "#91d4ad",
+          "#c5e2d1",
+          "#eff5f2"
+        ]
+      },
+      "leaf": {
+        "role": "secondary",
+        "displayName": "Leaf",
+        "canonical": "#6cba42",
+        "tonalRamp": [
+          "#23301d",
+          "#3a532c",
+          "#4f7b38",
+          "#64a640",
+          "#86c167",
+          "#abcd98",
+          "#d0dfc9",
+          "#f2f4f0"
+        ]
+      },
+      "sage": {
+        "role": "tertiary",
+        "displayName": "Sage",
+        "canonical": "#4e9672",
+        "tonalRamp": [
+          "#202c26",
+          "#334d40",
+          "#437059",
+          "#519473",
+          "#76b294",
+          "#a1c4b2",
+          "#ccdbd4",
+          "#f1f4f2"
+        ]
+      },
+      "forest": {
+        "role": "neutral",
+        "displayName": "Forest",
+        "canonical": "#183c1e",
+        "tonalRamp": [
+          "#1e2f21",
+          "#2e5234",
+          "#3b7745",
+          "#45a054",
+          "#6bbd79",
+          "#9bcaa3",
+          "#cadecd",
+          "#f0f4f1"
+        ]
+      },
+      "deep": {
+        "role": "neutral",
+        "displayName": "Deep Forest",
+        "canonical": "#1e3c30",
+        "tonalRamp": [
+          "#202d28",
+          "#324e43",
+          "#42715e",
+          "#4f967a",
+          "#74b49a",
+          "#a0c5b6",
+          "#ccdbd5",
+          "#f1f4f3"
+        ]
+      },
+      "mist": {
+        "role": "tertiary",
+        "displayName": "Mist",
+        "canonical": "#96a28a",
+        "tonalRamp": [
+          "#262824",
+          "#40443b",
+          "#596151",
+          "#737f67",
+          "#949f89",
+          "#b2b9ac",
+          "#d4d6d1",
+          "#f2f3f2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b2b2b2",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "paper-alt": {
+        "role": "neutral",
+        "displayName": "Paper Alt",
+        "canonical": "#f4f7f2",
+        "tonalRamp": [
+          "#252b22",
+          "#3e4a36",
+          "#566a48",
+          "#6e8c59",
+          "#8fab7d",
+          "#b0c0a5",
+          "#d3d9ce",
+          "#f2f3f1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#13241a",
+        "tonalRamp": [
+          "#202c25",
+          "#334d3d",
+          "#436f55",
+          "#52946d",
+          "#77b18f",
+          "#a1c4af",
+          "#ccdbd2",
+          "#f1f4f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4b5d51",
+        "tonalRamp": [
+          "#242826",
+          "#3b443e",
+          "#526157",
+          "#677e6f",
+          "#8a9e91",
+          "#adb8b1",
+          "#d1d6d3",
+          "#f2f3f2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#d9e3d6",
+        "tonalRamp": [
+          "#242a23",
+          "#3c4838",
+          "#52674c",
+          "#68875f",
+          "#8aa682",
+          "#adbda8",
+          "#d1d8cf",
+          "#f2f3f1"
+        ]
+      },
+      "on-dark": {
+        "role": "neutral",
+        "displayName": "On Dark",
+        "canonical": "#eef4ec",
+        "tonalRamp": [
+          "#242b21",
+          "#3a4b35",
+          "#506c46",
+          "#658f56",
+          "#87ad7b",
+          "#abc1a4",
+          "#d1dacd",
+          "#f2f4f1"
+        ]
+      },
+      "on-dark-muted": {
+        "role": "neutral",
+        "displayName": "On Dark Muted",
+        "canonical": "#b9cbbd",
+        "tonalRamp": [
+          "#232925",
+          "#3a463c",
+          "#4f6453",
+          "#63826a",
+          "#86a28c",
+          "#aabbae",
+          "#d0d7d2",
+          "#f2f3f2"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#341b19",
+          "#5d2723",
+          "#8b2f28",
+          "#bd3328",
+          "#d65b51",
+          "#d9918c",
+          "#e4c6c3",
+          "#f6efef"
+        ]
+      },
+      "error-on-dark": {
+        "role": "error",
+        "displayName": "Error on Dark",
+        "canonical": "#ffb4a8",
+        "tonalRamp": [
+          "#341c19",
+          "#5d2b23",
+          "#8b3628",
+          "#bd3d28",
+          "#d66451",
+          "#d9978c",
+          "#e4c8c3",
+          "#f6f0ef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero word, season names, the closing call, the getting-here place name."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page h1, white on photographs."
+      },
+      "headline-section": {
+        "displayName": "Section Headline",
+        "purpose": "Section h2; brand on paper, on-dark on forest."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3, card and place names; heading green on paper, leaf on forest."
+      },
+      "ghost": {
+        "displayName": "Ghost Word",
+        "purpose": "Decorative oversized word behind a section title at about 6% ink; aria-hidden."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening paragraphs in muted ink, max 60ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked nav links, field labels, meta lines under titles, link CTAs, chips."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Uppercase pill button label at 0.1em."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-bar",
+        "value": "0 24px 60px -20px rgba(10,30,15,.55)",
+        "purpose": "Hero enquiry bar over the landscape."
+      },
+      {
+        "name": "floating-panel",
+        "value": "0 30px 80px -30px rgba(10,40,20,.35)",
+        "purpose": "Enquiry panel on paper."
+      },
+      {
+        "name": "overlap-tile",
+        "value": "0 30px 60px -28px rgba(10,40,20,.6)",
+        "purpose": "Fact panel overlapping a photograph."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 4px rgba(0,132,63,.14)",
+        "purpose": "Soft brand halo on a focused field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing (expo-out) for reveals, sweeps, header, tabs; GSAP uses expo.out."
+      },
+      {
+        "name": "paint-in",
+        "value": "--wipe 100% to 0% over 1.6s expo-out; image scale 1.14 to 1 over 2.2s; triggers at top 88%, once",
+        "purpose": "Brush photographs painting in on entry."
+      },
+      {
+        "name": "button-sweep",
+        "value": "scaleX 0 to 1 over 0.45s expo-out; lift -2px over 0.25s; active scale 0.97",
+        "purpose": "Button hover fill from the left."
+      },
+      {
+        "name": "link-underline",
+        "value": "background-size 0 to 100% x 1.5px over 0.35s expo-out",
+        "purpose": "Text link underline grow."
+      },
+      {
+        "name": "hero-entrance",
+        "value": "zoom 1.12 to 1 over 2.2-2.6s; letters rise 1.4s staggered 0.07s; copy and bar rise 1.2s at 0.7s and 0.95s",
+        "purpose": "Once-on-load hero entrance."
+      },
+      {
+        "name": "parallax",
+        "value": "[data-depth] speed as yPercent, scrubbed across the section",
+        "purpose": "Layered planes; hero sky 0.16, word 0.42, ridge 0.06; page heroes 0.18."
+      },
+      {
+        "name": "ghost-drift",
+        "value": "xPercent 4 to -6, scrubbed",
+        "purpose": "Ghost words drifting against the scroll."
+      },
+      {
+        "name": "fog-drift",
+        "value": "90s and 140s linear infinite, opposite directions",
+        "purpose": "Fog layers over hero, page heroes, seasons and the close."
+      },
+      {
+        "name": "rain-fall",
+        "value": "0.55s and 0.8s linear infinite",
+        "purpose": "Two rain layers in the monsoon scene."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis lerp 0.1 driving ScrollTrigger",
+        "purpose": "One smooth scroll for the site; off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "assets": [
+      {
+        "name": "brush masks",
+        "path": "public/img/brush/{edge-a,edge-b,blob-a,blob-b,blob-c,blob-d,wipe,fog,rain}.png",
+        "provenance": "Procedural and deterministic: generated by scripts/gen_brush.py from seeded noise."
+      },
+      {
+        "name": "hero layers",
+        "path": "public/img/wayanad/hero-chembra-{900,1440,2560}.jpg, hero-chembra-fore-{1440,2560}.webp",
+        "provenance": "A Wikimedia Commons photograph of Chembra Peak; the foreground plane is the same image with the sky matted out along a traced ridge snapped to image edges."
+      },
+      {
+        "name": "stand-in photographs",
+        "path": "public/img/wayanad/photo-f*.jpg",
+        "provenance": "Wikimedia Commons, credited in public/img/wayanad/credits.json and on /credits; indexed by scripts/gen_photo_index.py into src/content/photoFiles.ts."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill call to action on paper; forest sweeps in from the left on hover.",
+      "html": "<button class=\"ds-btn-primary\">Check availability <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;border:1.5px solid transparent;position:relative;overflow:hidden;isolation:isolate;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),color .3s,border-color .3s;background:var(--brand, #00843f);color:#fff;} .ds-btn-primary::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1);background:var(--forest, #183c1e);} .ds-btn-primary:hover::before{transform:scaleX(1);} .ds-btn-primary:hover{transform:translateY(-2px);} .ds-btn-primary:active{transform:scale(.97);} .ds-btn-primary:focus-visible{outline:3px solid #6cba42;outline-offset:3px;} .ds-btn-primary svg{transition:transform .3s cubic-bezier(.16,1,.3,1);} .ds-btn-primary:hover svg{transform:translateX(3px);}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on paper; brand outline that fills brand on hover.",
+      "html": "<button class=\"ds-btn-ghost\">Inside the pool cottage <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;border:1.5px solid transparent;position:relative;overflow:hidden;isolation:isolate;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),color .3s,border-color .3s;background:transparent;color:var(--brand, #00843f);border-color:currentColor;} .ds-btn-ghost::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1);background:var(--brand, #00843f);} .ds-btn-ghost:hover::before{transform:scaleX(1);} .ds-btn-ghost:hover{transform:translateY(-2px);color:#fff;border-color:var(--brand, #00843f);} .ds-btn-ghost:active{transform:scale(.97);} .ds-btn-ghost:focus-visible{outline:3px solid #6cba42;outline-offset:3px;} .ds-btn-ghost svg{transition:transform .3s cubic-bezier(.16,1,.3,1);} .ds-btn-ghost:hover svg{transform:translateX(3px);}"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Action on forest grounds and over photographs; leaf sweeps in on hover.",
+      "html": "<div style=\"background:#183c1e;padding:24px\"><button class=\"ds-btn-light\">Send on WhatsApp <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-btn-light{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;border:1.5px solid transparent;position:relative;overflow:hidden;isolation:isolate;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),color .3s,border-color .3s;background:#fff;color:var(--forest, #183c1e);} .ds-btn-light::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1);background:var(--leaf, #6cba42);} .ds-btn-light:hover::before{transform:scaleX(1);} .ds-btn-light:hover{transform:translateY(-2px);} .ds-btn-light:active{transform:scale(.97);} .ds-btn-light:focus-visible{outline:3px solid #6cba42;outline-offset:3px;} .ds-btn-light svg{transition:transform .3s cubic-bezier(.16,1,.3,1);} .ds-btn-light:hover svg{transform:translateX(3px);}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Form field in the enquiry panel; brand border and a soft halo on focus.",
+      "html": "<label class=\"ds-label\">Your name<input class=\"ds-field\"></label>",
+      "css": ".ds-label{display:block;font-family:Montserrat,system-ui,sans-serif;font-size:14px;font-weight:600;color:#13241a;max-width:320px;} .ds-field{margin-top:8px;display:block;width:100%;height:52px;border-radius:12px;border:1.5px solid #d9e3d6;background:#fff;padding:0 16px;font:inherit;font-weight:400;color:#13241a;transition:border-color .2s,box-shadow .2s;} .ds-field:hover{border-color:#96a28a;} .ds-field:focus{outline:none;border-color:#00843f;box-shadow:0 0 0 4px rgba(0,132,63,.14);}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Place-kind filter; the active option is a brand pill.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Peaks</button><button class=\"ds-chip\" aria-pressed=\"false\">Falls</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap;} .ds-chip{min-height:44px;padding:0 20px;border-radius:999px;border:none;box-shadow:inset 0 0 0 1px #d9e3d6;background:transparent;color:#183c1e;font-family:Montserrat,system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:color .3s,box-shadow .3s,background-color .3s;} .ds-chip:hover{box-shadow:inset 0 0 0 1px #00843f;} .ds-chip:focus-visible{outline:3px solid #6cba42;outline-offset:3px;} .ds-chip-on{background:#00843f;color:#fff;box-shadow:inset 0 0 0 1px #00843f;}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Transparent header over a dark section: white wordmark, tracked uppercase links with a growing underline, light Enquire button.",
+      "html": "<div class=\"ds-nav\"><span class=\"ds-mark\">Tropical Retreat<small>Wayanad</small></span><nav><a href=\"#\">Cottages</a><a href=\"#\">Wayanad</a><a href=\"#\">Location</a><button class=\"ds-btn-light\">Enquire <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></nav></div>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px;padding:0 32px;background:#183c1e;color:#fff;font-family:Montserrat,system-ui,sans-serif;} .ds-mark{font-family:Oswald,'Arial Narrow',sans-serif;font-size:22px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1;} .ds-mark small{display:block;margin-top:4px;font-family:Montserrat,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.3em;color:rgba(255,255,255,.75);} .ds-nav nav{display:flex;align-items:center;gap:32px;} .ds-nav a{position:relative;padding:8px 0;color:inherit;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;} .ds-nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s;} .ds-nav a:hover::after{transform:scaleX(1);} .ds-nav a:focus-visible{outline:3px solid #6cba42;outline-offset:3px;} .ds-btn-light{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;border:1.5px solid transparent;position:relative;overflow:hidden;isolation:isolate;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),color .3s,border-color .3s;background:#fff;color:#183c1e;min-height:46px;padding:0 24px;} .ds-btn-light::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1);background:#6cba42;} .ds-btn-light:hover::before{transform:scaleX(1);} .ds-btn-light:hover{transform:translateY(-2px);} .ds-btn-light:active{transform:scale(.97);} .ds-btn-light:focus-visible{outline:3px solid #6cba42;outline-offset:3px;} .ds-btn-light svg{transition:transform .3s cubic-bezier(.16,1,.3,1);} .ds-btn-light:hover svg{transform:translateX(3px);}"
+    },
+    {
+      "name": "Section Title with Ghost Word",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Oswald section headline in brand green with an oversized ghost word at about 6% ink behind it.",
+      "html": "<div class=\"ds-ghost-wrap\"><span class=\"ds-ghost\" aria-hidden=\"true\">Cottages</span><h2 class=\"ds-h2\">Choose your morning view</h2></div>",
+      "css": ".ds-ghost-wrap{position:relative;isolation:isolate;padding:80px 24px 24px;overflow:hidden;background:#fff;} .ds-ghost{position:absolute;left:12px;top:24px;z-index:-1;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;white-space:nowrap;line-height:.8;font-size:clamp(84px,16vw,250px);color:#183c1e;opacity:.055;letter-spacing:-.01em;pointer-events:none;} .ds-h2{margin:0;max-width:13ch;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;line-height:1;font-size:clamp(38px,5vw,76px);color:#00843f;}"
+    },
+    {
+      "name": "Fact Tiles",
+      "kind": "card",
+      "refersTo": "fact-tile",
+      "description": "Heading-green tiles with a line icon, Oswald title and a short line, joined by 1px seams.",
+      "html": "<ul class=\"ds-facts\"><li><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/></svg><p class=\"t\">Private plunge pool</p><p class=\"d\">in Cottages 01 and 03</p></li><li><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/><path d=\"M7 16v6\"/><path d=\"M13 19v3\"/><path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/></svg><p class=\"t\">Five cottages only</p><p class=\"d\">on a quiet plot at Kenichira</p></li></ul>",
+      "css": ".ds-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.2);color:#fff;max-width:420px;box-shadow:0 30px 60px -28px rgba(10,40,20,.6);} .ds-facts li{background:#1a6b3c;padding:20px;} .ds-facts .t{margin:12px 0 0;font-family:Oswald,'Arial Narrow',sans-serif;font-size:18px;text-transform:uppercase;line-height:1.2;letter-spacing:.025em;} .ds-facts .d{margin:4px 0 0;font-family:Montserrat,system-ui,sans-serif;font-size:14px;line-height:1.35;color:rgba(255,255,255,.85);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Torn Landscape",
+    "overview": "The site is a walk from Wayanad's misty hills to a cottage door and back out into the region, built from layers of white paper and deep forest green that tear into each other along brush edges. Every surface is either paper (white, or the faintly green paper-alt) or forest (forest and deep), and the seam between them is never a straight line: an authored torn-edge mask carries one section's colour into the next. Photographs do not sit in rectangles; they are cut by dry-brush masks and paint themselves in as they arrive.\n\nType is loud and condensed against quiet, generous paper. Oswald uppercase does the shouting at very large sizes, often with a ghost word (the same face, oversized, at about 6% ink) drifting behind the section title; Montserrat carries everything a visitor actually reads. Depth is real and layered rather than shadowed: parallax planes, fog drifting across hero and footer, rain over the monsoon scene, the peak of Chembra standing in front of the word WAYANAD.\n\nThe palette, the Oswald/Montserrat pairing and the reference's furniture (transparent header over a full-bleed landscape, brush-edged image masks, ghost words, misty forest footer) are brand commitments from the client's reference and are not open for substitution.",
+    "keyCharacteristics": [
+      "Two grounds only: paper and forest, joined by torn brush edges.",
+      "Oswald uppercase at display scale; ghost words behind section titles.",
+      "Photographs cut and painted in by authored brush masks.",
+      "Layered parallax, fog and rain for depth; almost no shadow.",
+      "One bright accent (leaf) and one action colour (brand).",
+      "Transparent header that takes the tone of the section beneath it."
+    ],
+    "rules": [
+      {
+        "name": "The One Bright Leaf Rule",
+        "body": "Leaf is the only bright colour in the world. It marks focus, selection, the current state and accents on forest; it never fills a large area and never becomes a second action colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Action Green Rule",
+        "body": "Brand green means \"go toward the enquiry\". On paper, primary actions are brand; on forest they invert to the light button, whose hover fills with leaf.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Grounds Rule",
+        "body": "A section is paper, paper-alt, forest or deep. There is no fifth ground; images and fog supply the rest of the tone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shout and Speak Rule",
+        "body": "Oswald is always uppercase and always large enough to read as a shape; Montserrat is never set in Oswald's roles. Nothing a visitor must read at length is in Oswald.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ghost Word Rule",
+        "body": "A ghost word is one or two words in Oswald 700 behind a section title, around 6% ink, drifting slightly against the scroll. It echoes the section; it never carries information.",
+        "section": "typography"
+      },
+      {
+        "name": "The Torn Seam Rule",
+        "body": "Bands meet at an authored torn edge, never at a straight line. The section that owns the edge draws the neighbouring band's colour into itself with a torn-edge strip (height clamp(40px, 6vw, 110px)), flipped or swapped between edge-a and edge-b so no two seams repeat.",
+        "section": "layout"
+      },
+      {
+        "name": "The Real Depth Rule",
+        "body": "Depth comes from planes moving at different speeds and weather drifting between them. A shadow appears only when a floating control or tile sits over an image.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Still Weather Rule",
+        "body": "Under reduced motion every layer rests: no parallax, no paint-in, fog and rain stop, and photographs are simply shown.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Brush for Places, Pill for Actions Rule",
+        "body": "Anything that shows the place is cut by a brush mask; anything a visitor presses is a pill. Never put a brush edge on a control or a hard rectangle on a featured photograph.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do close every full-bleed hero and join every band to the next with a torn edge (edge-a or edge-b, flipped to vary).",
+      "Do set section titles in Oswald uppercase, brand on paper and on-dark on forest, with a ghost word at about 6% behind them where the section has room.",
+      "Do cut featured photographs with a blob mask and let them paint in with the wipe; rotate blob-a to blob-d so neighbours differ.",
+      "Do mark each section with `data-tone=\"light\"` or `data-tone=\"dark\"` so the transparent header can match it.",
+      "Do use brand green for actions and leaf only for accents, focus and the current state.",
+      "Do ease motion with expo-out (cubic-bezier(0.16, 1, 0.3, 1)) and leave every layer still under reduced motion.",
+      "Do use line icons at one stroke width beside labels and facts.",
+      "Do label cottage images as artist's impressions and credit the Wikimedia Commons photographs."
+    ],
+    "donts": [
+      "Don't separate sections with straight hard edges or a fifth background colour.",
+      "Don't put a featured photograph in a plain rounded rectangle or a brush mask on a control.",
+      "Don't add a second bright accent or use leaf as a large fill.",
+      "Don't set reading text in Oswald, or Oswald in sentence case.",
+      "Don't lift ordinary content with shadows; depth comes from layers, fog and parallax.",
+      "Don't build a split hero over a row of equal cards."
+    ]
+  }
+}

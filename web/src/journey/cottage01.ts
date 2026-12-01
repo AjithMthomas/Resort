@@ -15,31 +15,49 @@ export const cottage01Walk: Journey = {
   previewStride: 4,
   vhPerFrame: 3.2,
   chapters: [
-    { id: "arrive", label: "Cottage 01", title: "Your escape begins here", start: 0, end: 74 },
-    { id: "door", label: "Welcome in", title: "Step inside", start: 77, end: 115 },
-    { id: "inside", label: "Lounge & pantry", title: "Designed for comfort", start: 117, end: 156 },
-    { id: "bed", label: "Bedroom", title: "Wake up to your own private pool", start: 158, end: 200 },
-    { id: "pool", label: "Private pool", title: "Your own waterside escape", start: 214, end: 283 },
+    { id: "arrive", label: "From the road", title: "Arrive at Cottage 01", start: 0, end: 74 },
+    { id: "door", label: "Welcome in", title: "The door swings open", start: 77, end: 115 },
+    { id: "inside", label: "Lounge & pantry", title: "Tea before anyone wakes", start: 117, end: 156 },
+    { id: "bed", label: "Bedroom", title: "Wake up to your own pool", start: 158, end: 200 },
+    { id: "pool", label: "Private pool", title: "Step out into the water", start: 214, end: 283 },
   ],
 };
 
-/** Production walk: Cycles 1920x1080, every 3rd frame rendered + RIFE v4.6 -> 565 frames.
+/** Production walk: Cycles 1920x1080, every 3rd frame rendered (1..619) + RIFE v4.6 -> 619 frames.
  *  Frame index i = source frame - 1. Key frames (source): 1 road · 107 steps · 155 door opens
- *  · 233 room · 257 open kitchen · 315 bedroom · 409 glass slides · 461 pool deck · 537 seating. */
+ *  · 233 room · 259 open kitchen · 353 in bed facing the pool · 463 glass slides · 537 deck · 591 seating. */
 export const cottage01Production: Journey = {
   path: "/journey/cottage01",
   ext: "webp",
-  frames: 565,
+  frames: 619,
   widths: [1280, 1920],
   previewWidth: 480,
   previewStride: 6,
   vhPerFrame: 1.6,
   chapters: [
-    { id: "arrive", label: "Cottage 01", title: "Your escape begins here", start: 0, end: 150 },
-    { id: "door", label: "Welcome in", title: "Step inside", start: 154, end: 231 },
-    { id: "kitchen", label: "Open kitchen", title: "Designed for comfort", start: 256, end: 313 },
-    { id: "bed", label: "Bedroom", title: "Your private bedroom", start: 318, end: 400 },
-    { id: "pool", label: "Private pool", title: "Wake up to your own private pool", start: 408, end: 564 },
+    { id: "arrive", label: "From the road", title: "Arrive at Cottage 01", start: 0, end: 150 },
+    { id: "door", label: "Welcome in", title: "The door swings open", start: 154, end: 231 },
+    { id: "kitchen", label: "Open kitchen", title: "Tea before anyone wakes", start: 258, end: 322 },
+    { id: "bed", label: "Bedroom", title: "Wake up to your own pool", start: 352, end: 432 },
+    { id: "pool", label: "Private pool", title: "Step out into the water", start: 462, end: 618 },
+  ],
+  depth: { count: 207, stride: 3, far: 80 },
+  camera: "/journey/cottage01/camera.json",
+  indoor: [[0.2, 0.2, 7.5, 5.0]],
+};
+
+/** Tour B - garden cottages 02, 04, 05 (no pool). Same walk and timing as Tour A; the road, steps and
+ *  door frames are shared, the interior looks onto a private walled garden. */
+export const cottageGardenProduction: Journey = {
+  ...cottage01Production,
+  path: "/journey/cottage_garden",
+  camera: "/journey/cottage_garden/camera.json",
+  chapters: [
+    { id: "arrive", label: "Garden cottage", title: "Arrive at your cottage", start: 0, end: 150 },
+    { id: "door", label: "Welcome in", title: "The door swings open", start: 154, end: 231 },
+    { id: "kitchen", label: "Open kitchen", title: "Tea before anyone wakes", start: 258, end: 322 },
+    { id: "bed", label: "Bedroom", title: "Wake up to your own garden", start: 352, end: 432 },
+    { id: "garden", label: "Private garden", title: "Coffee on the garden deck", start: 462, end: 618 },
   ],
 };
 
@@ -54,9 +72,9 @@ export const cottage01Partial: Journey = {
   previewStride: 2,
   vhPerFrame: 6,
   chapters: [
-    { id: "arrive", label: "Cottage 01", title: "Your escape begins here", start: 0, end: 50 },
-    { id: "door", label: "Welcome in", title: "Step inside", start: 51, end: 77 },
-    { id: "kitchen", label: "Open kitchen", title: "Designed for comfort", start: 85, end: 104 },
-    { id: "bed", label: "Bedroom", title: "Your private bedroom", start: 106, end: 113 },
+    { id: "arrive", label: "From the road", title: "Arrive at Cottage 01", start: 0, end: 50 },
+    { id: "door", label: "Welcome in", title: "The door swings open", start: 51, end: 77 },
+    { id: "kitchen", label: "Open kitchen", title: "Tea before anyone wakes", start: 85, end: 104 },
+    { id: "bed", label: "Bedroom", title: "Wake up to your own pool", start: 106, end: 113 },
   ],
 };
