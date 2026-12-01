@@ -35,8 +35,14 @@ while ($true) {
   if ($pending.Count -eq 0) { Log 'all frames done'; break }
 
   # wait for safe conditions
+  $ramWait = 0
   while ((FreeGB) -lt $MinFreeGBToStart -or (GpuTemp) -gt $MaxStartTemp -or -not (OnAC)) {
     Log "waiting: free RAM $(FreeGB) GB, GPU $(GpuTemp) C, on charger: $(OnAC)"
+    # short only of memory for 3 minutes: close Chrome / Edge if nothing important is open in them (every 15 min at most)
+    if ((FreeGB) -lt $MinFreeGBToStart -and (GpuTemp) -le $MaxStartTemp -and (OnAC)) { $ramWait++ } else { $ramWait = 0 }
+    if ($ramWait -eq 3 -or ($ramWait -gt 3 -and ($ramWait - 3) % 15 -eq 0)) {
+      & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'free_browsers.ps1') -Log $Log
+    }
     Start-Sleep -Seconds 60
   }
 
