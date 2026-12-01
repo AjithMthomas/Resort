@@ -12,7 +12,9 @@ $safe = @('-MinFreeGBToStart', '2.3', '-AbortFreeGB', '0.5', '-MaxStartTemp', '6
 
 function Job($name, [string[]]$jobArgs) {
   "$(Get-Date -Format 'dd HH:mm:ss')  ===== JOB $name =====" | Out-File $log -Append -Encoding utf8
-  & powershell -NoProfile -ExecutionPolicy Bypass -File $g @jobArgs @safe
+  $s = $safe.Clone()
+  if ($name -like '*depth*') { $s[1] = '1.8' }   # half-size depth frames need far less memory than the beauty frames
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $g @jobArgs @s
 }
 
 # 0. Night look check: five frames at half size, so the night sky and lights can be reviewed before the full run
