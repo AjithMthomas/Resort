@@ -1,9 +1,12 @@
 """Turn sparse Cycles renders (every Nth frame) into a full-rate web frame sequence.
 
 Usage: python -I produce_walk.py <rendered_png_dir> <web_out_dir> [--factor 3] [--quality 86] [--widths 1920,1280]
+                                  [--cuts cuts.txt]
 
 1. collects the rendered frames (named by source frame number) in order
 2. RIFE v4.6 interpolates (factor-1) frames between each pair  -> full frame rate
+   (--cuts: a file of source frame numbers where a new shot starts; across a cut the frames are not blended,
+    the last frame before the cut is held instead)
 3. encodes WebP at each requested width into <web_out_dir>/<width>/0001.webp ...
 """
 import json
@@ -39,6 +42,15 @@ def main():
     subprocess.run([str(RIFE), "-i", str(seq_in), "-o", str(seq_out), "-m",
                     str(RIFE.parent / "rife-v4.6"), "-n", str(target), "-f", "%08d.png"], check=True)
     out_frames = sorted(seq_out.glob("*.png"))
+    if "--cuts" in a:
+        cuts = {int(v) for v in Path(a[a.index("--cuts") + 1]).read_text().split() if v.strip()}
+        stems = [int(p.stem) for p in frames]
+        for k, stem in enumerate(stems[1:], start=1):          # k = 0-based index of the first frame after a cut
+            if stem in cuts:
+                held = out_frames[(k - 1) * factor]               # the rendered frame before the cut
+                for j in range((k - 1) * factor + 1, k * factor):
+                    shutil.copy(held, out_frames[j])
+                print(f"cut before source frame {stem}: {factor - 1} blended frames replaced by a hold")
     sizes = {}
     for w in widths:
         d = dst / str(w)

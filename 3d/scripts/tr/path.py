@@ -8,6 +8,9 @@ turn in a small room: the look point swings past the camera and the view dips. A
 ("left", "right" or "short") makes the segment that starts at it turn the view *angle* instead:
 yaw, pitch and look distance follow a Catmull-Rom curve through the keys, the yaw turning the given way.
 Segments without a turn are computed exactly as before, so frames rendered from them stay valid.
+
+turn = "cut": a hard cut. The segment holds this key's view, then the next key starts a new shot; the curves
+never reach across a cut (used where a room is too tight to walk through with a camera).
 """
 import math
 
@@ -46,10 +49,15 @@ def sample(keys):
     P, L, n = [k[0] for k in keys], [k[1] for k in keys], len(keys)
     A = _unwrapped(keys)
     out = []
+    cut = [len(k) > 3 and k[3] == "cut" for k in keys]
     for i in range(n - 1):
         frames = keys[i][2]
-        a, b = max(i - 1, 0), min(i + 2, n - 1)
+        a = i if i == 0 or cut[i - 1] else i - 1
+        b = i + 1 if i + 2 > n - 1 or cut[i + 1] else i + 2
         turn = len(keys[i]) > 3 and keys[i][3]
+        if turn == "cut":
+            out.extend([(P[i], L[i])] * frames)
+            continue
         for f in range(frames):
             t = f / frames
             eye = _cr(P[a], P[i], P[i + 1], P[b], t)

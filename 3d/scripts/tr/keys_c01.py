@@ -7,7 +7,7 @@ indexed by the NAMED key positions below, so inserting keys never breaks them.
 
 The bathroom detour (dressing + accessible toilet) was added on 1 Dec 2026. It is inserted after GET_UP and
 returns to the same spot, and every segment beyond it is unchanged, so the frames already rendered there are
-reused with their numbers shifted by +240 (a multiple of the render step 3). See reuse_frames.py.
+reused with their numbers shifted by +156 (a multiple of the render step 3). See reuse_frames.py.
 """
 FL = 0.45                 # finished floor level (tr/cottage.py)
 EYE = 1.60                # eye above the floor the walker stands on (tr/walk.py)
@@ -31,35 +31,33 @@ KEYS = [
     ((4.3, 1.1, BED), (4.35, 6.8, FL + 0.1), 40),  # 12 lean back against the pillows, facing the pool
     ((4.32, 1.05, BED), (4.4, 6.8, FL + 0.05), 40),  # 13 (hold) "wake up to your own private pool"
     ((4.9, 2.9, EI), (5.2, 6.5, 1.3), 24, "left"),  # 14 get up (GET_UP), turn left across the room
-    # ---- bathroom detour: along the bed to the dressing door, dressing, accessible toilet, and back ----
-    ((5.5, 2.45, EI), (5.55, 0.3, 1.6), 22, "short"),  # 15 along the bed (0.4 m passage), facing the window
-    ((5.47, 1.3, EI), (5.4, -1.2, 1.85), 14, "left"),   # 16 at the dressing door, still facing the window
-    ((5.5, 1.05, EI), (7.6, 1.1, 1.75), 18, "short"),   # 17 turn left into the doorway D1
-    ((6.2, 1.15, EI), (7.5, 1.45, 1.7), 18, "short"),   # 18 dressing: wardrobe on the right
-    ((6.7, 1.25, EI), (6.75, 4.6, 1.2), 20, "short"),   # 19 turn left to the toilet door
-    ((6.7, 2.05, EI), (6.6, 5.0, 1.05), 26, "short"),   # 20 through the door: basin + mirror, shower ahead
-    ((6.55, 2.35, EI), (7.3, 4.4, 1.35), 30, "left"),   # 21 (hold) walk-in shower, WC
-    ((6.7, 1.25, EI), (5.0, 1.05, 1.7), 22, "short"),   # 22 back out through the dressing
-    ((5.45, 1.05, EI), (5.3, 5.5, 1.3), 24, "short"),   # 23 through D1, the glass ahead
-    ((5.5, 2.45, EI), (5.2, 6.5, 1.25), 22, "short"),   # 24 along the bed
-    ((4.9, 2.9, EI), (5.2, 6.5, 1.3), 30),         # 25 back where we got up (same as 14)
+    # ---- bathroom detour: start along the bed, CUT into the dressing room (the 0.4 m passage and the door are
+    #      too tight for an eye-level camera), dressing, accessible toilet, CUT back to the bed ----
+    ((5.5, 2.45, EI), (5.55, 0.3, 1.6), 22, "short"),  # 15 along the bed, facing the window
+    ((5.47, 1.3, EI), (5.4, -1.2, 1.85), 3, "cut"),     # 16 at the dressing door -> cut
+    ((6.05, 1.2, EI), (7.3, 2.2, 1.6), 24, "short"),    # 17 inside the dressing: wardrobe, toilet door
+    ((6.7, 1.25, EI), (6.75, 4.6, 1.2), 24, "short"),   # 18 turn to the toilet door
+    ((6.7, 2.05, EI), (6.6, 5.0, 1.05), 26, "short"),   # 19 through the door: basin + mirror, shower ahead
+    ((6.55, 2.35, EI), (7.3, 4.4, 1.35), 30, "short"),  # 20 walk-in shower
+    ((6.5, 2.45, EI), (6.2, 4.8, 0.95), 3, "cut"),      # 21 the WC -> cut
+    ((4.9, 2.9, EI), (5.2, 6.5, 1.3), 30),         # 22 back by the bed (same as 14)
     # ---- end of the detour ----
-    ((5.15, 3.9, EI), (5.2, 6.5, 1.3), 26),        # 26 at the glass: it slides open (GLASS)
-    ((5.15, 4.4, EI), (5.3, 6.8, 1.3), 26),        # 27
-    ((5.15, 5.3, EI), (6.5, 7.2, 1.15), 22),       # 28 through the opening
-    ((6.5, 5.42, EI), (5.0, 7.4, 1.0), 24),        # 29 onto the pool deck (DECK)
-    ((7.1, 6.1, EI), (3.5, 7.2, 1.0), 30),         # 30 pan across the pool
-    ((7.2, 6.6, EI), (0.8, 6.8, 1.15), 30),        # 31 the pool-side sitting area
-    ((7.2, 6.65, EI), (0.8, 6.8, 1.2), 0),         # 32
+    ((5.15, 3.9, EI), (5.2, 6.5, 1.3), 26),        # 23 at the glass: it slides open (GLASS)
+    ((5.15, 4.4, EI), (5.3, 6.8, 1.3), 26),        # 24
+    ((5.15, 5.3, EI), (6.5, 7.2, 1.15), 22),       # 25 through the opening
+    ((6.5, 5.42, EI), (5.0, 7.4, 1.0), 24),        # 26 onto the pool deck (DECK)
+    ((7.1, 6.1, EI), (3.5, 7.2, 1.0), 30),         # 27 pan across the pool
+    ((7.2, 6.6, EI), (0.8, 6.8, 1.15), 30),        # 28 the pool-side sitting area
+    ((7.2, 6.65, EI), (0.8, 6.8, 1.2), 0),         # 29
 ]
 
 # named keys used by the door / glass / exposure animation
 DOOR_HOLD, DOOR_IN, INSIDE = 5, 6, 8
-GLASS, GLASS_OPEN, THROUGH, DECK = 26, 27, 28, 29
-BATH_FIRST, BATH_LAST = 15, 25
+GLASS, GLASS_OPEN, THROUGH, DECK = 23, 24, 25, 26
+BATH_FIRST, BATH_LAST = 15, 22
 
 # the walk before the bathroom detour existed (for reuse_frames.py)
-KEYS_V1 = KEYS[:14] + [((4.9, 2.9, EI), (5.2, 6.5, 1.3), 30)] + KEYS[26:]
+KEYS_V1 = KEYS[:14] + [((4.9, 2.9, EI), (5.2, 6.5, 1.3), 30)] + KEYS[23:]
 
 
 def key_frames(keys):

@@ -23,14 +23,14 @@ export const cottage01Walk: Journey = {
   ],
 };
 
-/** Production walk: Cycles 1920x1080, every 3rd frame rendered (1..859) + RIFE v4.6 -> 859 frames.
+/** Production walk: Cycles 1920x1080, every 3rd frame rendered (1..775) + RIFE v4.6 -> 775 frames.
  *  Frame index i = source frame - 1. Key frames (source, 3d/scripts/tr/keys_c01.py): 1 road · 107 steps
  *  · 155 door opens · 233 room · 259 open kitchen · 353 in bed facing the pool · 433 get up
- *  · 483 dressing · 549 bathroom · 673 back by the bed · 703 glass slides · 777 deck · 831 seating. */
+ *  · cut to 482 dressing · 530 bathroom · cut to 589 back by the bed · 619 glass slides · 693 deck · 747 seating. */
 export const cottage01Production: Journey = {
   path: "/journey/cottage01",
   ext: "webp",
-  frames: 859,
+  frames: 775,
   widths: [1280, 1920],
   previewWidth: 480,
   previewStride: 6,
@@ -39,11 +39,11 @@ export const cottage01Production: Journey = {
     { id: "arrive", label: "From the road", title: "Arrive at Cottage 01", start: 0, end: 150 },
     { id: "door", label: "Welcome in", title: "The door swings open", start: 154, end: 231 },
     { id: "kitchen", label: "Open kitchen", title: "Tea before anyone wakes", start: 258, end: 322 },
-    { id: "bed", label: "Bedroom", title: "Wake up to your own pool", start: 352, end: 456 },
-    { id: "bath", label: "Dressing & bath", title: "Dressing room and shower", start: 482, end: 626 },
-    { id: "pool", label: "Private pool", title: "Step out into the water", start: 702, end: 858 },
+    { id: "bed", label: "Bedroom", title: "Wake up to your own pool", start: 352, end: 480 },
+    { id: "bath", label: "Dressing & bath", title: "Dressing room and shower", start: 481, end: 587 },
+    { id: "pool", label: "Private pool", title: "Step out into the water", start: 618, end: 774 },
   ],
-  depth: { count: 287, stride: 3, far: 80 },
+  depth: { count: 259, stride: 3, far: 80 },
   camera: "/journey/cottage01/camera.json",
   indoor: [[0.2, 0.2, 7.5, 5.0]],
 };
@@ -58,9 +58,9 @@ export const cottageGardenProduction: Journey = {
     { id: "arrive", label: "Garden cottage", title: "Arrive at your cottage", start: 0, end: 150 },
     { id: "door", label: "Welcome in", title: "The door swings open", start: 154, end: 231 },
     { id: "kitchen", label: "Open kitchen", title: "Tea before anyone wakes", start: 258, end: 322 },
-    { id: "bed", label: "Bedroom", title: "Wake up to your own garden", start: 352, end: 456 },
-    { id: "bath", label: "Dressing & bath", title: "Dressing room and shower", start: 482, end: 626 },
-    { id: "garden", label: "Private garden", title: "Coffee on the garden deck", start: 702, end: 858 },
+    { id: "bed", label: "Bedroom", title: "Wake up to your own garden", start: 352, end: 480 },
+    { id: "bath", label: "Dressing & bath", title: "Dressing room and shower", start: 481, end: 587 },
+    { id: "garden", label: "Private garden", title: "Coffee on the garden deck", start: 618, end: 774 },
   ],
 };
 

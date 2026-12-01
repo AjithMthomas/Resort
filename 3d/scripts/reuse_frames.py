@@ -173,8 +173,13 @@ def main():
     out = WALK / "reuse_tourB.txt"
     if apply:
         out.write_text("\n".join(str(f) for f in reuse) + "\n")
-        json.dump({"frames": len(new), "shift": shift, "head": head, "tail": tail},
+        # hard cuts: the first rendered (grid) frame of each new shot, for produce_walk.py --cuts
+        kf = K.key_frames(K.KEYS)
+        cuts = [next(f for f in grid if f >= kf[i + 1]) for i, k in enumerate(K.KEYS) if len(k) > 3 and k[3] == "cut"]
+        (WALK / "cuts.txt").write_text("\n".join(str(c) for c in cuts) + "\n")
+        json.dump({"frames": len(new), "shift": shift, "head": head, "tail": tail, "cuts": cuts},
                   open(WALK / "walk_v2.json", "w"))
+        print("cuts at", cuts)
         print("wrote", out)
 
 
