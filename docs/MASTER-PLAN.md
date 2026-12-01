@@ -66,30 +66,29 @@ This plan **supersedes** the original brief wherever the drawings say something 
 
 ---
 
-## 3. Site layout (indicative, pending C6)
+## 3. Site layout (indicative; Claude designs it per C6, arranged per D2)
 
-Order along the internal road from the gate, using the aerial render as reference:
+Order along the internal road from the gate. The cottages **and the reception** are on the uphill side (D2). The common pool, kids' area, tennis court, treehouse and parking are on the lower side:
 
 ```
                  FOREST EDGE (uphill)
-  ┌─────────────────────────────────────────────────────────┐
-  │  [pool]   (C2)   [pool]   (C4)   (C5)      [TREEHOUSE?]  │  ← private pools at the REAR, behind
-  │  C01      C02     C03     C04     C05                     │    compound walls
-  │  steps    steps   steps   steps   steps                   │  ← cottage fronts + sit-outs face the road
-  │ ═══════════ INTERNAL ROAD (rises gently) ═══════════════ │
-  │ RECEPTION │  COMMON POOL + deck  │ KIDS │  TENNIS COURT   │  ← lower terrace
-  │ PARKING   └──── stone retaining wall ─────────────────────┘
-  │ GATE
-  └──── PUBLIC ROAD (downhill) ─────────────────────────────
+  ┌──────────────────────────────────────────────────────────────┐
+  │            [pool]   (garden) [pool]   (garden) (garden)       │  ← private pools / gardens at the REAR
+  │ RECEPTION   C01      C02      C03      C04      C05           │
+  │  steps      steps    steps    steps    steps    steps         │  ← fronts + sit-outs face the road
+  │ ═════════════ INTERNAL ROAD (rises gently) ══════════════════ │
+  │ PARKING │ TENNIS COURT │ KIDS │ COMMON POOL + deck │ TREEHOUSE │  ← lower terrace
+  │ GATE    └──────────── stone retaining wall ──────────────────┘
+  └──── PUBLIC ROAD (downhill) ──────────────────────────────────
 ```
 
 - **Gate:** stone-clad pillars with wall lights and a sliding metal gate (aerial render).
-- **Reception:** single storey with a flat roof, a stone-clad wall carrying the "TROPICAL RETREAT RESORT" sign, glazed front and warm interior. It sits beside the parking.
+- **Reception:** single storey with a flat roof, a stone-clad wall carrying the "TROPICAL RETREAT RESORT" sign, glazed front and warm interior. It is the first building on the cottage side, facing the parking across the road (D2).
 - **Parking:** 4–6 marked bays on interlocking pavers, right inside the gate.
 - **Cottages:** five in one row on stepped plinths that follow the slope, with each plinth about 0.45 m above its own ground. Steps (and a 1:12 ramp for the accessible unit) lead up from the road to each sit-out.
 - **Common pool:** a rectangular pool with a timber deck, umbrellas and loungers on the lower terrace. It must look **clearly bigger and more public** than the private plunge pools.
 - **Kids' play area:** a play tower with a slide on a rubber safety surface, next to the common pool.
-- **Tennis court:** a blue hard court with green surrounds, chain-link fencing and floodlights, at the far end of the terrace.
+- **Tennis court:** a blue hard court with green surrounds, chain-link fencing and floodlights, next to the parking. The terrace runs parking → tennis → kids → common pool → treehouse, so the walk can come back down it from the treehouse (Screens 08 → 09 → 10).
 
 ---
 
@@ -148,7 +147,7 @@ The camera height is 1.6 m (eye level) for every walking shot. Each screen owns 
 | 05 | C01: Bedroom & Pool View | Turns to the bed and pushes toward SD1; the pool glows through the glass | The bed, warm lamps and the plunge pool beyond | Wake Up to Your Own Private Escape. |
 | 06 | C01: Private Plunge Pool | SD1 slides open, the camera steps onto the verandah, then a slow pan across the pool to the sitting space | 2.5 × 1.5 m plunge pool, verandah chairs, privacy wall. CTA: Enquire about Cottage 01. | Your Own Private Waterside Escape. |
 | 07 | C02: No Pool | Back out to the road, then a short travel to C02 and an exterior reveal with a glimpse through W4 | The rear garden is visible, with no pool. CTAs: View Cottage, Details, WhatsApp. | Comfort, Privacy and Calm. |
-| 08 | Treehouse | Up the road past C03–C05, into the greenery, then a crane-up | **Pending reference (C7).** | A Little Closer to Nature. |
+| 08 | Treehouse | Up the road past C03–C05 to the far end of the lower side, into the greenery, then a crane-up | Claude designs it (C7). | A Little Closer to Nature. |
 | 09 | Common Pool & Kids | Descends to the lower terrace; reveals the pool, then pans to the play area | Clearly larger and public. Families. | Make Room for Play. |
 | 10 | Tennis & Aerial | Reveals the court, then a long crane-up into the aerial hero shot and holds | Every facility on one property. | Your Escape Starts Here. CTAs: Explore Cottages / Book on WhatsApp |
 
