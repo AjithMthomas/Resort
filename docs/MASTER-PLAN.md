@@ -23,6 +23,9 @@ This plan **supersedes** the original brief wherever the drawings say something 
 | D4 | **Blender frames appear only in the 3D scroll walk.** Other sections use Wayanad photographs and a floor plan drawn from the permit drawings. | — |
 | D5 | Explore uses a **live Google map** (route from the resort to each place). Kurumbalakotta and tribal heritage (En Ooru) are included. | §11 explore list |
 | D6 | Production is free and local: Cycles on the laptop, every 3rd frame + RIFE, run in the background under a memory/temperature guard. No paid render farm. | §6, §12.1 "rented cloud GPU" |
+| D7 | **The walk stays inside the property:** it starts at the gate on the boundary, never on the public road. | §5 Screen 01 |
+| D8 | **The cottage tour includes the dressing room and bathroom** (between the bed and the pool). | §5 quick-nav |
+| D9 | **Reuse every frame that can be reused.** Cottage 02 (garden) copies every Cottage 01 frame that cannot see the rear yard; frames whose camera did not change are never rendered twice (`3d/scripts/reuse_frames.py`). | — |
 
 ## 0. Client decisions (30 Nov 2026), which override everything below
 
@@ -140,7 +143,7 @@ The camera height is 1.6 m (eye level) for every walking shot. Each screen owns 
 
 | # | Screen | Camera | Corrected content | Headline |
 |---|---|---|---|---|
-| 01 | Grand Entrance | Starts on the public road and dollies slowly toward the gate | Gate pillars, signage, palms, the internal road visible rising beyond | Your Escape Begins Here |
+| 01 | Grand Entrance | Starts **just inside the gate**, at the property border (D7: no public road), and moves up the internal road | Gate pillars from inside, boundary wall and planting, the internal road rising beyond | Your Escape Begins Here |
 | 02 | Reception & Parking | Through the gate, a pan left to reception, then aligns with the road | Reception, parking, the slope begins | Arrive. Unwind. Stay. |
 | 03 | Five Cottages | Tracks up the road with a slight lift; the cottages light up one at a time | 5 cottages in a row. The pool cottages are marked by the *glow above their rear walls*; their pools stay hidden from the road, which is correct. Hotspots appear here. | Five Private Cottages. One Beautiful Escape. |
 | 04 | C01: Sit-out, Lounge & Pantry | Up the steps (or ramp), across the sit-out, through MD; reveals the lounge corner, then pans to the open pantry | **No hall.** Honest studio layout. | Designed for Comfort. Made for Memories. |
@@ -153,7 +156,7 @@ The camera height is 1.6 m (eye level) for every walking shot. Each screen owns 
 
 **Lighting arc:** late golden hour on Screen 01 drifting to early blue hour on Screen 10, which matches the dusk mood of the references. The sun moves continuously, so the lighting never jumps between shots.
 
-**Interior quick-nav (Screens 04–06):** Sit-out → Lounge → Pantry → Bedroom → Pool → Pool-side seating. These are buttons that jump the scroll.
+**Interior quick-nav (Screens 04–06):** Sit-out → Lounge → Pantry → Bedroom → Dressing & bath → Pool → Pool-side seating. These are buttons that jump the scroll. The dressing room and accessible toilet (D1 door, wardrobe, basin and mirror, shower, WC) are part of the walk (D8).
 
 ---
 

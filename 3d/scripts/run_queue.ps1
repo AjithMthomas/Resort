@@ -20,41 +20,42 @@ Job 'night-spot' @('-OutDir', "$r\night_spot", '-Frames', '40,160,361,481,562', 
                    '-Batch', '5', '-Extra', '--night')
 
 # 1. Tour A (pool: cottages 01 + 03) - rest of the production frames, then interpolate + encode
-Job 'tourA' @('-OutDir', "$r\prod_v2", '-Start', '1', '-End', '621', '-Step', '3', '-Samples', '128', '-Batch', '8',
+Job 'tourA' @('-OutDir', "$r\prod_v2", '-Start', '1', '-End', '861', '-Step', '3', '-Samples', '128', '-Batch', '8',
               '-After', "$pw $r\prod_v2 $web\cottage01 --factor 3 --quality 86 --widths 1920,1280,480")
 
 # 2. Tour A distance pass (web mist / rain), half resolution, a few seconds per frame
-Job 'tourA-depth' @('-OutDir', "$r\depth_A", '-Start', '1', '-End', '621', '-Step', '3', '-Res', '960x540',
+Job 'tourA-depth' @('-OutDir', "$r\depth_A", '-Start', '1', '-End', '861', '-Step', '3', '-Res', '960x540',
                     '-Batch', '40', '-Extra', '--depth',
                     '-After', "python -I D:\MyFuture\Resort\3d\scripts\encode_depth.py $r\depth_A $web\cottage01")
 
 # 2b. Tour A at night (stars, moon, every light on) - a different light on every frame, so all of it renders
-Job 'tourA-night' @('-OutDir', "$r\night_A", '-Start', '1', '-End', '621', '-Step', '3', '-Samples', '128', '-Batch', '8',
+Job 'tourA-night' @('-OutDir', "$r\night_A", '-Start', '1', '-End', '861', '-Step', '3', '-Samples', '128', '-Batch', '8',
                     '-Extra', '--night',
                     '-After', "$pw $r\night_A $web\cottage01_night --factor 3 --quality 86 --widths 1920,1280,480")
 
-# 3. Tour B (garden: cottages 02, 04, 05) - the road / steps / door frames are identical to Tour A
-New-Item -ItemType Directory -Force "$r\tourB" | Out-Null
-for ($f = 1; $f -le 154; $f += 3) {
-  $src = "$r\prod_v2\{0:D4}.png" -f $f; $dst = "$r\tourB\{0:D4}.png" -f $f
-  if ((Test-Path $src) -and -not (Test-Path $dst)) { Copy-Item $src $dst }
+# 3. Tour B (garden: cottages 02, 04, 05) differs from Tour A only in the rear yard: frames that cannot see
+#    the yard (reuse_frames.py -> reuse_tourB.txt) are copied from Tour A instead of rendered
+$reuseB = @(Get-Content "$r\reuse_tourB.txt" -ErrorAction SilentlyContinue | Where-Object { $_ } | ForEach-Object { [int]$_ })
+function CopyReuse($from, $to) {
+  New-Item -ItemType Directory -Force $to | Out-Null
+  foreach ($f in $reuseB) {
+    $src = "$from\{0:D4}.png" -f $f; $dst = "$to\{0:D4}.png" -f $f
+    if ((Test-Path $src) -and -not (Test-Path $dst)) { Copy-Item $src $dst }
+  }
 }
-Job 'tourB' @('-OutDir', "$r\tourB", '-Start', '1', '-End', '621', '-Step', '3', '-Samples', '128', '-Batch', '8',
+CopyReuse "$r\prod_v2" "$r\tourB"
+Job 'tourB' @('-OutDir', "$r\tourB", '-Start', '1', '-End', '861', '-Step', '3', '-Samples', '128', '-Batch', '8',
               '-Extra', '--pool 0',
               '-After', "$pw $r\tourB $web\cottage_garden --factor 3 --quality 86 --widths 1920,1280,480")
 
 # 4. Tour B distance pass
-Job 'tourB-depth' @('-OutDir', "$r\depth_B", '-Start', '1', '-End', '621', '-Step', '3', '-Res', '960x540',
+Job 'tourB-depth' @('-OutDir', "$r\depth_B", '-Start', '1', '-End', '861', '-Step', '3', '-Res', '960x540',
                     '-Batch', '40', '-Extra', '--depth --pool 0',
                     '-After', "python -I D:\MyFuture\Resort\3d\scripts\encode_depth.py $r\depth_B $web\cottage_garden")
 
 # 5. Tour B at night
-New-Item -ItemType Directory -Force "$r\night_B" | Out-Null
-for ($f = 1; $f -le 154; $f += 3) {   # the road, steps and door look the same for both tours
-  $src = "$r\night_A\{0:D4}.png" -f $f; $dst = "$r\night_B\{0:D4}.png" -f $f
-  if ((Test-Path $src) -and -not (Test-Path $dst)) { Copy-Item $src $dst }
-}
-Job 'tourB-night' @('-OutDir', "$r\night_B", '-Start', '1', '-End', '621', '-Step', '3', '-Samples', '128', '-Batch', '8',
+CopyReuse "$r\night_A" "$r\night_B"   # the same yard-free frames, at night
+Job 'tourB-night' @('-OutDir', "$r\night_B", '-Start', '1', '-End', '861', '-Step', '3', '-Samples', '128', '-Batch', '8',
                     '-Extra', '--night --pool 0',
                     '-After', "$pw $r\night_B $web\cottage_garden_night --factor 3 --quality 86 --widths 1920,1280,480")
 

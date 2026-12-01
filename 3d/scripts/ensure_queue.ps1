@@ -7,6 +7,7 @@ $root  = 'D:\MyFuture\Resort\3d'
 $log   = "$root\renders\guard.log"
 $done  = "$root\renders\queue.finished"
 if (Test-Path $done) { exit 0 }
+if (Test-Path "$root\renders\queue.paused") { exit 0 }   # paused while frames are renumbered or edited
 if ((Test-Path $log) -and (Select-String -Path $log -Pattern 'QUEUE FINISHED' -SimpleMatch -Quiet)) {
   New-Item -ItemType File -Force $done | Out-Null; exit 0
 }
