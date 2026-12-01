@@ -36,22 +36,10 @@ VFOV = math.radians(45.747)
 ASPECT = 16 / 9
 
 
-def cr(p0, p1, p2, p3, t):
-    t2, t3 = t * t, t * t * t
-    return tuple(0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3)
-                 for a, b, c, d in zip(p0, p1, p2, p3))
-
-
-def sample(keys):
-    P, L, n = [k[0] for k in keys], [k[1] for k in keys], len(keys)
-    out = []
-    for i in range(n - 1):
-        a, b = max(i - 1, 0), min(i + 2, n - 1)
-        for f in range(keys[i][2]):
-            t = f / keys[i][2]
-            out.append((cr(P[a], P[i], P[i + 1], P[b], t), cr(L[a], L[i], L[i + 1], L[b], t)))
-    out.append((P[-1], L[-1]))
-    return out                                   # index 0 = frame 1
+_p = importlib.util.spec_from_file_location("path", HERE / "tr" / "path.py")
+PATH = importlib.util.module_from_spec(_p)
+_p.loader.exec_module(PATH)
+sample = PATH.sample                                 # [(eye, look)], index 0 = frame 1
 
 
 def same(p, q):

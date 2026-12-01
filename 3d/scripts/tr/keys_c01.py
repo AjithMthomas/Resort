@@ -1,6 +1,7 @@
 """Camera keys for the Cottage 01 / Tour B walk (pure Python, no bpy: also used by reuse_frames.py).
 
-Each key: (eye position, look target, frames to the next key). Catmull-Rom between keys (tr/walk.py).
+Each key: (eye position, look target, frames to the next key[, turn]). Sampled by tr/path.py: a key with a
+turn makes its segment rotate the view angle (no dip on a big turn in a small room).
 Frame numbers that later keys and the animated door/glass/exposure depend on come from key_frames(KEYS),
 indexed by the NAMED key positions below, so inserting keys never breaks them.
 
@@ -29,17 +30,17 @@ KEYS = [
     ((3.7, 2.9, EI), (4.6, 6.5, 1.0), 30),         # 11 turn to the glass, walk to the bed
     ((4.3, 1.1, BED), (4.35, 6.8, FL + 0.1), 40),  # 12 lean back against the pillows, facing the pool
     ((4.32, 1.05, BED), (4.4, 6.8, FL + 0.05), 40),  # 13 (hold) "wake up to your own private pool"
-    ((4.9, 2.9, EI), (5.2, 6.5, 1.3), 24),         # 14 get up (GET_UP)
+    ((4.9, 2.9, EI), (5.2, 6.5, 1.3), 24, "left"),  # 14 get up (GET_UP), turn left across the room
     # ---- bathroom detour: along the bed to the dressing door, dressing, accessible toilet, and back ----
-    ((5.5, 2.45, EI), (5.55, 0.3, 1.6), 26),       # 15 turn right, along the bed to the dressing door
-    ((5.45, 0.95, EI), (7.2, 0.95, 1.55), 22),     # 16 at the door D1
-    ((6.3, 0.95, EI), (7.4, 1.05, 1.5), 22),       # 17 dressing: wardrobe on the right
-    ((6.7, 1.2, EI), (6.75, 4.6, 1.2), 22),        # 18 turn left to the toilet door
-    ((6.7, 2.05, EI), (6.6, 5.0, 1.05), 26),       # 19 through the door: basin + mirror, shower ahead
-    ((6.55, 2.35, EI), (7.3, 4.4, 1.35), 30),      # 20 (hold) walk-in shower, WC
-    ((6.7, 1.25, EI), (5.0, 0.95, 1.45), 22),      # 21 back out through the dressing
-    ((5.45, 0.95, EI), (5.3, 5.5, 1.3), 24),       # 22 through D1, the glass ahead
-    ((5.5, 2.45, EI), (5.2, 6.5, 1.25), 22),       # 23 along the bed
+    ((5.5, 2.45, EI), (5.55, 0.3, 1.6), 26, "short"),  # 15 turn right, along the bed to the dressing door
+    ((5.45, 0.95, EI), (7.2, 0.95, 1.75), 22, "short"),  # 16 at the door D1
+    ((6.3, 0.95, EI), (7.4, 1.05, 1.8), 22, "short"),   # 17 dressing: wardrobe on the right
+    ((6.7, 1.2, EI), (6.75, 4.6, 1.2), 22, "short"),    # 18 turn left to the toilet door
+    ((6.7, 2.05, EI), (6.6, 5.0, 1.05), 26, "short"),   # 19 through the door: basin + mirror, shower ahead
+    ((6.55, 2.35, EI), (7.3, 4.4, 1.35), 30, "left"),   # 20 (hold) walk-in shower, WC
+    ((6.7, 1.25, EI), (5.0, 0.95, 1.7), 22, "short"),   # 21 back out through the dressing
+    ((5.45, 0.95, EI), (5.3, 5.5, 1.3), 24, "short"),   # 22 through D1, the glass ahead
+    ((5.5, 2.45, EI), (5.2, 6.5, 1.25), 22, "short"),   # 23 along the bed
     ((4.9, 2.9, EI), (5.2, 6.5, 1.3), 30),         # 24 back where we got up (same as 14)
     # ---- end of the detour ----
     ((5.15, 3.9, EI), (5.2, 6.5, 1.3), 26),        # 25 at the glass: it slides open (GLASS)
