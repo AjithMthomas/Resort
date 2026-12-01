@@ -20,7 +20,7 @@ Get-Process blender -ErrorAction SilentlyContinue | Where-Object { $_.Path -like
   Stop-Process -Force -ErrorAction SilentlyContinue
 
 "$(Get-Date -Format 'dd HH:mm:ss')  ensure_queue: queue was not running -> starting it" | Out-File $log -Append -Encoding utf8
-Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
-  CommandLine = "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $root\scripts\run_queue.ps1"
-  CurrentDirectory = $root
-} | Out-Null
+# launched as a plain hidden process: this script itself runs under Explorer (via ensure_queue.vbs) or the
+# scheduled task, so the queue belongs to neither Claude nor the WMI service and outlives both
+Start-Process -FilePath 'powershell.exe' -WindowStyle Hidden -WorkingDirectory $root `
+  -ArgumentList '-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', "$root\scripts\run_queue.ps1"
