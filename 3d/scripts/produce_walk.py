@@ -1,12 +1,14 @@
 """Turn sparse Cycles renders (every Nth frame) into a full-rate web frame sequence.
 
 Usage: python -I produce_walk.py <rendered_png_dir> <web_out_dir> [--factor 3] [--quality 86] [--widths 1920,1280]
-                                  [--cuts cuts.txt]
+                                  [--cuts cuts.txt] [--extra dir_with_real_in_between_frames]
 
 1. collects the rendered frames (named by source frame number) in order
 2. RIFE v4.6 interpolates (factor-1) frames between each pair  -> full frame rate
    (--cuts: a file of source frame numbers where a new shot starts; across a cut the frames are not blended,
     the last frame before the cut is held instead)
+   (--extra: a folder of real renders of in-between frames (e.g. 0446.png); they replace the interpolated
+    frames of the same number, for the fast moves where interpolation smears)
 3. encodes WebP at each requested width into <web_out_dir>/<width>/0001.webp ...
 """
 import json
@@ -43,6 +45,14 @@ def main():
     subprocess.run([str(RIFE), "-i", str(seq_in), "-o", str(seq_out), "-m",
                     str(RIFE.parent / "rife-v4.6"), "-n", str(target), "-f", "%08d.png"], check=True)
     out_frames = sorted(seq_out.glob("*.png"))
+    if "--extra" in a:
+        done = 0
+        for p in sorted(Path(a[a.index("--extra") + 1]).glob("[0-9][0-9][0-9][0-9].png")):
+            n = int(p.stem)
+            if 1 <= n <= len(out_frames):
+                Image.open(p).convert("RGB").save(out_frames[n - 1], compress_level=1)
+                done += 1
+        print(f"{done} interpolated frames replaced by real renders")
     if "--cuts" in a:
         cuts = {int(v) for v in Path(a[a.index("--cuts") + 1]).read_text().split() if v.strip()}
         stems = [int(p.stem) for p in frames]
