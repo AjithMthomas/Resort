@@ -36,7 +36,8 @@ def main():
     seq_in.mkdir()
     seq_out.mkdir()
     for i, p in enumerate(frames, start=1):
-        shutil.copy(p, seq_in / f"{i:08d}.png")
+        # RIFE misreads RGBA PNGs (grey, tiled garbage), so hand it plain RGB
+        Image.open(p).convert("RGB").save(seq_in / f"{i:08d}.png", compress_level=1)
     target = (len(frames) - 1) * factor + 1
     print(f"{len(frames)} rendered frames -> {target} frames via RIFE")
     subprocess.run([str(RIFE), "-i", str(seq_in), "-o", str(seq_out), "-m",
