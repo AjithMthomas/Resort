@@ -30,7 +30,7 @@ export const cottage01Walk: Journey = {
 export const cottage01Production: Journey = {
   path: "/journey/cottage01",
   ext: "webp",
-  v: "3",   // 2 Dec 2026: re-encoded with real in-between frames for the fast moves
+  v: "4",   // 2 Dec 2026: new URLs, so browsers drop the "not found" replies from before the frames were deployed
   frames: 775,
   widths: [1280, 1920],
   previewWidth: 480,
