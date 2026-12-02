@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { Volume2 } from "lucide-react";
 import { SEASONS } from "@/content/site";
 
 const FADE = 0.45; // time constant of the cross-fade, seconds
@@ -8,10 +9,11 @@ const FADE = 0.45; // time constant of the cross-fade, seconds
 /** Sound of the season scene, no controls: one looped recording per season, starting by itself when the scene
  *  comes into view, cross-faded as the seasons change, silent when the scene or the tab is out of view.
  *  Browsers hold audio back until the visitor has clicked, tapped or pressed a key once on the page
- *  (scrolling does not count), so the first such action releases it. */
+ *  (scrolling does not count), so the first such action releases it; until then a line says so. */
 export default function SeasonSound({ idx, scene }: { idx: number; scene: RefObject<HTMLElement | null> }) {
   const [inView, setInView] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   const ctx = useRef<AudioContext | null>(null);
   const channels = useRef(new Map<string, GainNode>());
   const wanted = useRef(false);
@@ -75,10 +77,25 @@ export default function SeasonSound({ idx, scene }: { idx: number; scene: RefObj
       }
     }
     channels.current.forEach((gain, id) => gain.gain.setTargetAtTime(id === playing ? 1 : 0, ac.currentTime, FADE));
-    if (playing) return;
+    if (playing) {
+      const check = () => setBlocked(ac.state !== "running");
+      ac.addEventListener("statechange", check);
+      const wait = setTimeout(check, 400); // an allowed browser is running by now, so the line never flashes
+      return () => {
+        clearTimeout(wait);
+        ac.removeEventListener("statechange", check);
+      };
+    }
     const t = setTimeout(() => void ac.suspend(), FADE * 4000);
     return () => clearTimeout(t);
   }, [idx, inView, hidden]);
 
-  return null;
+  const show = blocked && inView && !hidden;
+  return (
+    <p data-sound-hint aria-hidden={!show}
+      className={`pointer-events-none flex w-full items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-white/85 transition-[opacity,visibility] duration-500 ${show ? "visible opacity-100" : "invisible opacity-0"}`}>
+      <Volume2 size={17} aria-hidden className="text-leaf" />
+      Tap anywhere for sound
+    </p>
+  );
 }
