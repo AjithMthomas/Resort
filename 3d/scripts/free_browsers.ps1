@@ -1,11 +1,7 @@
 # Frees memory for the render by closing Chrome / Edge, but only when nothing important is running in them.
 # Called by render_guard.ps1 when a batch has waited for RAM for a while (the user asked for this on 1 Dec 2026).
 #  - a browser with no window (left running in the background) is always closed
-#  - a browser with windows is closed only when:
-#      no window title looks important (a call or meeting, an upload or download, a payment, a form or document
-#      being edited, WhatsApp), no download is in progress, and the user is not using it right now
-#      (it is not the window in front, or the laptop has been idle for 5 minutes)
-#  - windows are closed politely first (the browser saves its tabs and offers to restore them), then forced
+#  - a browser with an open window is never closed (the log says why it was kept)
 # Prints one line per decision; returns nothing else.
 param([string]$Log = 'D:\MyFuture\Resort\3d\renders\guard.log', [int]$IdleMinutes = 5)
 function Log($m) { "$(Get-Date -Format 'dd HH:mm:ss')  free_browsers: $m" | Out-File $Log -Append -Encoding utf8 }
@@ -53,8 +49,8 @@ foreach ($name in 'chrome', 'msedge') {
     if ($hit) { Log "keeping $name ($mb MB): '$hit' looks important"; continue }
     if ($downloading) { Log "keeping $name ($mb MB): a download is in progress"; continue }
     if ($pids.Contains([uint32]$fgPid) -and $idle -lt $IdleMinutes * 60) { Log "keeping $name ($mb MB): in use right now"; continue }
-    foreach ($p in $procs) { if ($p.MainWindowHandle -ne 0) { [void]$p.CloseMainWindow() } }
-    Start-Sleep -Seconds 8
+    # 2 Dec 2026: the user is working on another project while rendering, so an open window is never closed
+    Log "keeping $name ($mb MB): it has an open window"; continue
   }
   $left = @(Get-Process $name -ErrorAction SilentlyContinue)
   if ($left) { $left | Stop-Process -Force -ErrorAction SilentlyContinue }

@@ -29,7 +29,7 @@ export default function Footer() {
       </div>
       <div className="wrap mt-14 flex flex-col gap-2 text-[13px] text-on-dark-muted md:flex-row md:justify-between">
         <p>© {SITE.name}, {SITE.region}. Cottage images are artist&apos;s impressions.</p>
-        <Link href="/credits" className="link !text-on-dark-muted !font-medium">Photographs of Wayanad: Wikimedia Commons contributors</Link>
+        <Link href="/credits" className="link !text-on-dark-muted !font-medium">Photo and sound credits: Wikimedia Commons contributors</Link>
       </div>
     </footer>
   );

@@ -30,7 +30,7 @@ export const cottage01Walk: Journey = {
 export const cottage01Production: Journey = {
   path: "/journey/cottage01",
   ext: "webp",
-  v: "2",   // 2 Dec 2026: re-encoded (RGB for RIFE, linear depth)
+  v: "3",   // 2 Dec 2026: re-encoded with real in-between frames for the fast moves
   frames: 775,
   widths: [1280, 1920],
   previewWidth: 480,

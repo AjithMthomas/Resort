@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import Photo from "@/components/site/Photo";
+import SeasonSound from "@/components/home/SeasonSound";
 import { SEASONS } from "@/content/site";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -74,6 +75,7 @@ export default function Seasons() {
                 </li>
               ))}
             </ol>
+            <SeasonSound idx={idx} scene={ref} />
             <Link href="/wayanad" className="link !text-white text-[14px] uppercase tracking-[0.14em]">Wayanad through the year <ArrowRight size={17} aria-hidden /></Link>
           </div>
         </div>
