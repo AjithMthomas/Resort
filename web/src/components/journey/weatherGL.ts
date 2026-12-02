@@ -221,11 +221,10 @@ export class WeatherGL {
   }
 }
 
-/** Day mode: morning mist on arrival that burns off into sunshine and light rays. p = journey progress 0..1 */
-export function dayWeather(p: number): Weather {
-  const t = Math.min(1, Math.max(0, (p - 0.22) / 0.22));
-  const sun = t * t * (3 - 2 * t);
-  return { mist: 1 - sun * 0.85, sun, night: false };
+/** Day mode: clear, sunny light with soft sun rays from the first frame (no mist; the owner asked for the
+ *  scene to be shown clearly, 2 Dec 2026). p = journey progress 0..1 (kept for the interface). */
+export function dayWeather(): Weather {
+  return { mist: 0, sun: 0.75, night: false };
 }
 
 export const NIGHT: Weather = { mist: 0, sun: 0, night: true };

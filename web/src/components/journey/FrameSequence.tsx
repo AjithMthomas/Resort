@@ -12,7 +12,7 @@ import { WeatherGL, dayWeather, NIGHT, type Weather } from "./weatherGL";
 gsap.registerPlugin(ScrollTrigger);
 
 type Mode = "day" | "night";
-const MOODS = { mist: "Morning mist", sun: "Sunlight through the trees", night: "Night, every light on" } as const;
+const MOODS = { mist: "Sunlit morning", sun: "Sunlight through the trees", night: "Night, every light on" } as const;
 
 export default function FrameSequence({ journey }: { journey: Journey }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -92,7 +92,7 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
     let visible = true;
     let raf = 0;
     const t0 = performance.now();
-    let weather: Weather = dayWeather(0);
+    let weather: Weather = dayWeather();
     const mood = () => {
       if (moodRef.current) moodRef.current.textContent = mode === "night" ? MOODS.night : weather.sun > 0.5 ? MOODS.sun : MOODS.mist;
     };
@@ -105,7 +105,7 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
       } else store = dayStore;
       store.seek(current);
       setLoaded(store.previewCount);
-      weather = m === "night" ? NIGHT : dayWeather(progress);
+      weather = m === "night" ? NIGHT : dayWeather();
       drawnKey = "";
       dirty = true;
       mood();
@@ -149,7 +149,7 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
         dirty = true;
         if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
 
-        weather = mode === "night" ? NIGHT : dayWeather(progress);
+        weather = mode === "night" ? NIGHT : dayWeather();
         mood();
 
         // chapter captions: fade in over 12 frames after the start, out 12 before the end
@@ -226,7 +226,7 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
             })}
           </div>
           <p ref={moodRef} className="mt-3 pl-1 text-[13px] font-medium text-white/85" style={{ textShadow: "0 1px 10px rgba(0,0,0,.5)" }} aria-live="polite">
-            {MOODS.mist}
+            {MOODS.sun}
           </p>
           {!journey.night && <p className="mt-1 pl-1 text-[12px] text-white/60">Night walk coming soon</p>}
         </div>
