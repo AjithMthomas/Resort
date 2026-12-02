@@ -7,7 +7,7 @@ import type { Journey } from "@/journey/types";
 import { FrameStore, type Prepared } from "./frameStore";
 import PropertyModel from "./PropertyModel";
 import { DepthStore } from "./depthStore";
-import { ArrowDown, Moon, Play, Sun } from "lucide-react";
+import { ArrowDown, ArrowUp, Moon, Play, Sun } from "lucide-react";
 import { WeatherGL, dayWeather, NIGHT, type Weather } from "./weatherGL";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,6 +26,21 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
   const [prep, setPrep] = useState<Prepared | null>(null);
   const [started, setStarted] = useState(false);
   const retryRef = useRef<() => void>(() => {});
+  /** the way the visitor is scrolling: the skip button leaves the walk in that direction */
+  const [up, setUp] = useState(false);
+  const lastY = useRef(0);
+
+  useEffect(() => {
+    lastY.current = window.scrollY;
+    const onScroll = () => {
+      const d = window.scrollY - lastY.current;
+      if (Math.abs(d) < 4) return;
+      lastY.current = window.scrollY;
+      setUp(d < 0);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [chapter, setChapter] = useState(0);
 
   useEffect(() => {
@@ -205,6 +220,8 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
     window.__lenis?.resize?.();
     const sec = sectionRef.current!;
     const y = sec.getBoundingClientRect().top + window.scrollY + 2;
+    lastY.current = y; // this jump is ours, not the visitor changing direction
+    setUp(false);
     if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
     else window.scrollTo({ top: y, behavior: "instant" });
   }, [started]);
@@ -218,14 +235,19 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
     else window.scrollTo({ top: y, behavior: "smooth" });
   };
 
-  /** jump past the whole walk to the section that follows it, and take keyboard focus there */
+  /** leave the walk the way the visitor is going - on to the section after it, or back to the one before -
+   *  and take keyboard focus there */
   const skip = () => {
     const sec = sectionRef.current;
     if (!sec) return;
-    const y = sec.getBoundingClientRect().bottom + window.scrollY;
+    const walk = (sec.closest("#walk") ?? sec) as HTMLElement;
+    const y = up
+      ? Math.max(0, walk.getBoundingClientRect().top + window.scrollY - window.innerHeight)
+      : sec.getBoundingClientRect().bottom + window.scrollY;
+    lastY.current = y;
     if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
     else window.scrollTo({ top: y, behavior: "instant" });
-    const next = (sec.closest("#walk") ?? sec).nextElementSibling as HTMLElement | null;
+    const next = (up ? walk.previousElementSibling : walk.nextElementSibling) as HTMLElement | null;
     next?.setAttribute("tabindex", "-1");
     next?.focus({ preventScroll: true });
   };
@@ -330,7 +352,7 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
         {/* above the loading screen, so it works while pictures are still arriving */}
         <button type="button" onClick={skip}
           className="absolute bottom-6 right-4 z-20 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[rgba(10,30,18,.7)] px-5 text-[13px] font-semibold uppercase tracking-[0.12em] text-white ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-white hover:text-forest md:right-12">
-          Skip walk-through <ArrowDown size={16} aria-hidden />
+          {up ? <>Skip back up <ArrowUp size={16} aria-hidden /></> : <>Skip walk-through <ArrowDown size={16} aria-hidden /></>}
         </button>
       </div>
     </section>
