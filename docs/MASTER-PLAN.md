@@ -13,6 +13,20 @@ This plan **supersedes** the original brief wherever the drawings say something 
 
 ---
 
+## 00. Client decisions (1 Dec 2026), which override everything below, §0 included
+
+| # | Decision | Replaces |
+|---|---|---|
+| D1 | The resort is at **Kenichira**, Wayanad. All copy says Kenichira (the permit's "Poothadi Panchayath" is the local body, not the place name). | §2 wording |
+| D2 | **Site layout:** the five cottages **and the reception** are on one side of the internal road. The common pool, tennis court, treehouse, kids' area and a small parking area are on the other side. | §3 diagram (reception, parking and treehouse positions) |
+| D3 | **Walk-through modes are Day and Night only.** Day: morning mist that lifts into sunlight with sun rays. No monsoon rain in the walk (the seasons stay as a separate section of the website). Night: lights on, a natural sky with moon and stars. Rooms must stay bright and clearly visible in both. | §12.2 day thirds |
+| D4 | **Blender frames appear only in the 3D scroll walk.** Other sections use Wayanad photographs and a floor plan drawn from the permit drawings. | — |
+| D5 | Explore uses a **live Google map** (route from the resort to each place). Kurumbalakotta and tribal heritage (En Ooru) are included. | §11 explore list |
+| D6 | Production is free and local: Cycles on the laptop, every 3rd frame + RIFE, run in the background under a memory/temperature guard. No paid render farm. | §6, §12.1 "rented cloud GPU" |
+| D7 | **The walk stays inside the property:** it starts at the gate on the boundary, never on the public road. | §5 Screen 01 |
+| D8 | **The cottage tour includes the dressing room and bathroom** (between the bed and the pool). | §5 quick-nav |
+| D9 | **Reuse every frame that can be reused.** Cottage 02 (garden) copies every Cottage 01 frame that cannot see the rear yard; frames whose camera did not change are never rendered twice (`3d/scripts/reuse_frames.py`). | — |
+
 ## 0. Client decisions (30 Nov 2026), which override everything below
 
 | # | Decision |
@@ -55,30 +69,29 @@ This plan **supersedes** the original brief wherever the drawings say something 
 
 ---
 
-## 3. Site layout (indicative, pending C6)
+## 3. Site layout (indicative; Claude designs it per C6, arranged per D2)
 
-Order along the internal road from the gate, using the aerial render as reference:
+Order along the internal road from the gate. The cottages **and the reception** are on the uphill side (D2). The common pool, kids' area, tennis court, treehouse and parking are on the lower side:
 
 ```
                  FOREST EDGE (uphill)
-  ┌─────────────────────────────────────────────────────────┐
-  │  [pool]   (C2)   [pool]   (C4)   (C5)      [TREEHOUSE?]  │  ← private pools at the REAR, behind
-  │  C01      C02     C03     C04     C05                     │    compound walls
-  │  steps    steps   steps   steps   steps                   │  ← cottage fronts + sit-outs face the road
-  │ ═══════════ INTERNAL ROAD (rises gently) ═══════════════ │
-  │ RECEPTION │  COMMON POOL + deck  │ KIDS │  TENNIS COURT   │  ← lower terrace
-  │ PARKING   └──── stone retaining wall ─────────────────────┘
-  │ GATE
-  └──── PUBLIC ROAD (downhill) ─────────────────────────────
+  ┌──────────────────────────────────────────────────────────────┐
+  │            [pool]   (garden) [pool]   (garden) (garden)       │  ← private pools / gardens at the REAR
+  │ RECEPTION   C01      C02      C03      C04      C05           │
+  │  steps      steps    steps    steps    steps    steps         │  ← fronts + sit-outs face the road
+  │ ═════════════ INTERNAL ROAD (rises gently) ══════════════════ │
+  │ PARKING │ TENNIS COURT │ KIDS │ COMMON POOL + deck │ TREEHOUSE │  ← lower terrace
+  │ GATE    └──────────── stone retaining wall ──────────────────┘
+  └──── PUBLIC ROAD (downhill) ──────────────────────────────────
 ```
 
 - **Gate:** stone-clad pillars with wall lights and a sliding metal gate (aerial render).
-- **Reception:** single storey with a flat roof, a stone-clad wall carrying the "TROPICAL RETREAT RESORT" sign, glazed front and warm interior. It sits beside the parking.
+- **Reception:** single storey with a flat roof, a stone-clad wall carrying the "TROPICAL RETREAT RESORT" sign, glazed front and warm interior. It is the first building on the cottage side, facing the parking across the road (D2).
 - **Parking:** 4–6 marked bays on interlocking pavers, right inside the gate.
 - **Cottages:** five in one row on stepped plinths that follow the slope, with each plinth about 0.45 m above its own ground. Steps (and a 1:12 ramp for the accessible unit) lead up from the road to each sit-out.
 - **Common pool:** a rectangular pool with a timber deck, umbrellas and loungers on the lower terrace. It must look **clearly bigger and more public** than the private plunge pools.
 - **Kids' play area:** a play tower with a slide on a rubber safety surface, next to the common pool.
-- **Tennis court:** a blue hard court with green surrounds, chain-link fencing and floodlights, at the far end of the terrace.
+- **Tennis court:** a blue hard court with green surrounds, chain-link fencing and floodlights, next to the parking. The terrace runs parking → tennis → kids → common pool → treehouse, so the walk can come back down it from the treehouse (Screens 08 → 09 → 10).
 
 ---
 
@@ -130,20 +143,20 @@ The camera height is 1.6 m (eye level) for every walking shot. Each screen owns 
 
 | # | Screen | Camera | Corrected content | Headline |
 |---|---|---|---|---|
-| 01 | Grand Entrance | Starts on the public road and dollies slowly toward the gate | Gate pillars, signage, palms, the internal road visible rising beyond | Your Escape Begins Here |
+| 01 | Grand Entrance | Starts **just inside the gate**, at the property border (D7: no public road), and moves up the internal road | Gate pillars from inside, boundary wall and planting, the internal road rising beyond | Your Escape Begins Here |
 | 02 | Reception & Parking | Through the gate, a pan left to reception, then aligns with the road | Reception, parking, the slope begins | Arrive. Unwind. Stay. |
 | 03 | Five Cottages | Tracks up the road with a slight lift; the cottages light up one at a time | 5 cottages in a row. The pool cottages are marked by the *glow above their rear walls*; their pools stay hidden from the road, which is correct. Hotspots appear here. | Five Private Cottages. One Beautiful Escape. |
 | 04 | C01: Sit-out, Lounge & Pantry | Up the steps (or ramp), across the sit-out, through MD; reveals the lounge corner, then pans to the open pantry | **No hall.** Honest studio layout. | Designed for Comfort. Made for Memories. |
 | 05 | C01: Bedroom & Pool View | Turns to the bed and pushes toward SD1; the pool glows through the glass | The bed, warm lamps and the plunge pool beyond | Wake Up to Your Own Private Escape. |
 | 06 | C01: Private Plunge Pool | SD1 slides open, the camera steps onto the verandah, then a slow pan across the pool to the sitting space | 2.5 × 1.5 m plunge pool, verandah chairs, privacy wall. CTA: Enquire about Cottage 01. | Your Own Private Waterside Escape. |
 | 07 | C02: No Pool | Back out to the road, then a short travel to C02 and an exterior reveal with a glimpse through W4 | The rear garden is visible, with no pool. CTAs: View Cottage, Details, WhatsApp. | Comfort, Privacy and Calm. |
-| 08 | Treehouse | Up the road past C03–C05, into the greenery, then a crane-up | **Pending reference (C7).** | A Little Closer to Nature. |
+| 08 | Treehouse | Up the road past C03–C05 to the far end of the lower side, into the greenery, then a crane-up | Claude designs it (C7). | A Little Closer to Nature. |
 | 09 | Common Pool & Kids | Descends to the lower terrace; reveals the pool, then pans to the play area | Clearly larger and public. Families. | Make Room for Play. |
 | 10 | Tennis & Aerial | Reveals the court, then a long crane-up into the aerial hero shot and holds | Every facility on one property. | Your Escape Starts Here. CTAs: Explore Cottages / Book on WhatsApp |
 
 **Lighting arc:** late golden hour on Screen 01 drifting to early blue hour on Screen 10, which matches the dusk mood of the references. The sun moves continuously, so the lighting never jumps between shots.
 
-**Interior quick-nav (Screens 04–06):** Sit-out → Lounge → Pantry → Bedroom → Pool → Pool-side seating. These are buttons that jump the scroll.
+**Interior quick-nav (Screens 04–06):** Sit-out → Lounge → Pantry → Bedroom → Dressing & bath → Pool → Pool-side seating. These are buttons that jump the scroll. The dressing room and accessible toilet (D1 door, wardrobe, basin and mirror, shower, WC) are part of the walk (D8).
 
 ---
 

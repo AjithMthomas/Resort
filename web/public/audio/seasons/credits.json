@@ -1,0 +1,29 @@
+{
+  "note": "Each recording is trimmed to a loop and has its level and low frequencies adjusted.",
+  "sounds": [
+    {
+      "id": "mist",
+      "title": "Misty mornings: Malabar whistling thrush and cicadas, Wayanad",
+      "by": "L. Shyamal",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Malabar_whistling_thrush_11_Nov_2017.ogg"
+    },
+    {
+      "id": "sun",
+      "title": "Golden days: Asian koel, Ezhimala, Kerala",
+      "by": "Manoj Karingamadathil",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Eudynamys_scolopaceus_-_Asian_Koel_XC476378.mp3"
+    },
+    {
+      "id": "monsoon",
+      "title": "Monsoon: light rain and distant thunder (recorded in Illinois, USA)",
+      "by": "kvgarlic",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Light_Rain_Distant_Thunder_July_5th_2016.wav"
+    }
+  ]
+}

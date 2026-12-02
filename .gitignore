@@ -13,3 +13,8 @@ out/
 !.env.example
 .vercel/
 *.log
+
+# local tool output (screenshots, logs, browser profiles)
+*.err
+web/.taste-skill/
+web/.impeccable/review/

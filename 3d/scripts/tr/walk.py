@@ -12,27 +12,12 @@ from mathutils import Vector
 EYE = 1.60  # metres above the floor the walker stands on
 
 
-def _cr(p0, p1, p2, p3, t):
-    t2, t3 = t * t, t * t * t
-    return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3)
-
-
 def sample(keys):
-    """Return per-frame (eye, look) lists by Catmull-Rom interpolation of the key list."""
-    P = [Vector(k[0]) for k in keys]
-    L = [Vector(k[1]) for k in keys]
-    eyes, looks = [], []
-    n = len(keys)
-    for i in range(n - 1):
-        frames = keys[i][2]
-        a, b = max(i - 1, 0), min(i + 2, n - 1)
-        for f in range(frames):
-            t = f / frames
-            eyes.append(_cr(P[a], P[i], P[i + 1], P[b], t))
-            looks.append(_cr(L[a], L[i], L[i + 1], L[b], t))
-    eyes.append(P[-1])
-    looks.append(L[-1])
-    return eyes, looks
+    """Return per-frame (eye, look) lists (Vectors). The path itself lives in tr/path.py (pure Python, also
+    used by reuse_frames.py), including the angle-interpolated turns for keys that carry a `turn`."""
+    from .path import sample as _sample
+    pts = _sample(keys)
+    return [Vector(e) for e, _ in pts], [Vector(l) for _, l in pts]
 
 
 def key_frames(keys):

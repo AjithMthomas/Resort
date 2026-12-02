@@ -32,7 +32,7 @@ export class FrameStore {
   }
 
   url(i: number, w: number) {
-    return `${this.j.path}/${w}/${String(i + 1).padStart(4, "0")}.${this.j.ext}`;
+    return `${this.j.path}/${w}/${String(i + 1).padStart(4, "0")}.${this.j.ext}${this.j.v ? `?v=${this.j.v}` : ""}`;
   }
 
   get previewCount() {

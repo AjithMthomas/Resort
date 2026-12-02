@@ -1,9 +1,9 @@
-"""Cottage builder — Plan A (with private pool) and Plan B (no pool).
+"""Cottage builder â€” Plan A (with private pool) and Plan B (no pool).
 
 Local frame (metres): X = width, left -> right as seen from the road.
 Y = depth, 0 = road-facing front, +Y = rear (pool side). Z = up, 0 = ground at front.
-Dimensions from the permit drawings (docs/MASTER-PLAN.md §4); pool size and finish from the
-client-approved cut-away render (§0 C2).
+Dimensions from the permit drawings (docs/MASTER-PLAN.md Â§4); pool size and finish from the
+client-approved cut-away render (Â§0 C2).
 """
 import math
 
@@ -135,46 +135,42 @@ def build(name, M, location=(0, 0, 0), rot_deg=0.0, with_pool=False, cutaway=Fal
 
 
 def _furnish(name, M, P, libs):
-    # bed (headboard to the rear glazing, as in the client render)
-    bx0, bx1, by0, by1 = 2.70, 4.46, 2.75, 4.80
-    box(f"{name}.rug", 2.3, 2.0, FL, 4.95, 4.65, FL + 0.012, M["jute"], **P)
-    box(f"{name}.bed_frame", bx0 - 0.05, by0 - 0.05, FL, bx1 + 0.05, by1 + 0.05, FL + 0.30, M["walnut"], bevel=0.015, **P)
+    # bed faces the glass: headboard on the front wall (under W4), foot towards the sliding door,
+    # so the pool is in view from the bed. Kept clear of the main door's swing (x < 3.35).
+    bx0, bx1, by0, by1 = 3.45, 5.25, 0.42, 2.45      # mattress: head at by0, foot at by1
+    box(f"{name}.rug", 3.0, 1.3, FL, 5.65, 3.6, FL + 0.012, M["jute"], **P)
+    box(f"{name}.bed_frame", bx0 - 0.05, by0 - 0.1, FL, bx1 + 0.05, by1 + 0.05, FL + 0.30, M["walnut"], bevel=0.015, **P)
     box(f"{name}.mattress", bx0, by0, FL + 0.30, bx1, by1, FL + 0.56, M["linen"], bevel=0.06, segments=4, **P)
-    # duvet: covers the top and drapes 18 cm over the sides and foot
-    box(f"{name}.duvet", bx0 - 0.04, by0 - 0.04, FL + 0.38, bx1 + 0.04, by1 - 0.55, FL + 0.6, M["linen"],
+    box(f"{name}.duvet", bx0 - 0.04, by0 + 0.5, FL + 0.38, bx1 + 0.04, by1 + 0.04, FL + 0.6, M["linen"],
         bevel=0.05, segments=4, **P)
-    # folded grey throw across the foot
-    box(f"{name}.throw", bx0 - 0.05, by0 + 0.15, FL + 0.5, bx1 + 0.05, by0 + 0.6, FL + 0.625, M["fabric_grey"],
+    box(f"{name}.throw", bx0 - 0.05, by1 - 0.5, FL + 0.5, bx1 + 0.05, by1 - 0.05, FL + 0.625, M["fabric_grey"],
         bevel=0.03, segments=4, **P)
-    # low-profile upholstered headboard (keeps the pool in view through the glass)
-    box(f"{name}.headboard", bx0 - 0.12, by1 + 0.02, FL, bx1 + 0.12, by1 + 0.12, FL + 0.78, M["walnut"], bevel=0.01, **P)
-    box(f"{name}.headpanel", bx0 - 0.04, by1 - 0.01, FL + 0.5, bx1 + 0.04, by1 + 0.02, FL + 0.74, M["fabric_grey"],
+    box(f"{name}.headboard", bx0 - 0.12, T + 0.02, FL, bx1 + 0.12, T + 0.12, FL + 0.85, M["walnut"], bevel=0.01, **P)
+    box(f"{name}.headpanel", bx0 - 0.04, T + 0.12, FL + 0.5, bx1 + 0.04, T + 0.15, FL + 0.8, M["fabric_grey"],
         bevel=0.012, segments=3, **P)
-    # sleeping pillows (2 x 70 x 45) leaning on the headboard, decorative cushions in front
     pw, pd, ph = 0.72, 0.46, 0.16
     for i, cx in enumerate((bx0 + 0.46, bx1 - 0.46)):
-        pl = geo.superellipsoid(f"{name}.pillow{i}", (cx, by1 - 0.24, FL + 0.72), (pw, pd, ph), 0.18, 0.55,
+        pl = geo.superellipsoid(f"{name}.pillow{i}", (cx, by0 + 0.24, FL + 0.72), (pw, pd, ph), 0.18, 0.55,
                                 M["linen"], pinch=0.35, **P)
-        pl.rotation_euler = (math.radians(35), 0, 0)  # back edge up, resting on the headboard
+        pl.rotation_euler = (math.radians(-35), 0, 0)  # head-end edge up, resting on the headboard
     for i, (cx, mat, sz) in enumerate(((bx0 + 0.62, "cushion", 0.44), (bx1 - 0.62, "fabric_grey", 0.44),
                                        ((bx0 + bx1) / 2, "linen", 0.34))):
-        cu = geo.superellipsoid(f"{name}.cushion{i}", (cx, by1 - 0.55, FL + 0.58 + sz / 2), (sz, 0.14, sz), 0.2, 0.5,
+        cu = geo.superellipsoid(f"{name}.cushion{i}", (cx, by0 + 0.55, FL + 0.58 + sz / 2), (sz, 0.14, sz), 0.2, 0.5,
                                 M[mat], pinch=0.25, **P)
-        cu.rotation_euler = (math.radians(-12), 0, 0)
-    # bedside tables + lamps
-    for i, x0 in enumerate((2.22, 4.53)):
-        box(f"{name}.nightstand{i}", x0, 4.4, FL, x0 + 0.42, 4.85, FL + 0.55, M["walnut"], bevel=0.01, **P)
-        cx = x0 + 0.21
-        geo.cylinder(f"{name}.lampbase{i}", cx, 4.6, FL + 0.55, FL + 0.85, 0.06, M["ceramic"], **P)
-        geo.cylinder(f"{name}.lampshade{i}", cx, 4.6, FL + 0.82, FL + 1.05, 0.17, M["lamp_shade"], r_top=0.13, **P)
-        geo.point_light(f"{name}.lamp_l{i}", (cx, 4.6, FL + 0.93), 18, **P)
-    # lounge corner by the front window (plan: two chairs + round table)
-    _wicker_chair(f"{name}.lounge0", 3.75, 0.75, 210, M, P)
-    _wicker_chair(f"{name}.lounge1", 4.85, 0.75, 150, M, P)
-    geo.cylinder(f"{name}.lounge_table", 4.3, 0.62, FL + 0.45, FL + 0.49, 0.25, M["walnut"], **P)
-    geo.cylinder(f"{name}.lounge_table_leg", 4.3, 0.62, FL, FL + 0.45, 0.04, M["walnut"], **P)
-    # wardrobe in dressing
-    box(f"{name}.wardrobe", 5.95, T + 0.02, FL, 7.45, T + 0.62, FL + 2.2, M["walnut"], bevel=0.01, **P)
+        cu.rotation_euler = (math.radians(12), 0, 0)
+    # bedside tables + lamps either side of the headboard
+    for i, (x0, w_) in enumerate(((2.95, 0.42), (5.32, 0.34))):
+        box(f"{name}.nightstand{i}", x0, T + 0.1, FL, x0 + w_, T + 0.52, FL + 0.55, M["walnut"], bevel=0.01, **P)
+        cx = x0 + w_ / 2
+        geo.cylinder(f"{name}.lampbase{i}", cx, T + 0.31, FL + 0.55, FL + 0.85, 0.06, M["ceramic"], **P)
+        geo.cylinder(f"{name}.lampshade{i}", cx, T + 0.31, FL + 0.82, FL + 1.05, 0.15, M["lamp_shade"], r_top=0.12, **P)
+        geo.point_light(f"{name}.lamp_l{i}", (cx, T + 0.31, FL + 0.93), 18, **P)
+    # reading chair in the corner by the glass (left of the bed's line of sight to the pool)
+    _wicker_chair(f"{name}.lounge0", 2.72, 4.38, 200, M, P)
+    geo.cylinder(f"{name}.lounge_table", 2.62, 3.72, FL + 0.5, FL + 0.53, 0.19, M["walnut"], **P)
+    geo.cylinder(f"{name}.lounge_table_leg", 2.62, 3.72, FL, FL + 0.5, 0.03, M["walnut"], **P)
+    # wardrobe in dressing, clear of the door D1 (y 0.45-1.35) so the room can be walked through
+    box(f"{name}.wardrobe", 6.45, T + 0.02, FL, 7.45, T + 0.62, FL + 2.2, M["walnut"], bevel=0.01, **P)
     # open kitchen (plan "pantry" 1.80 x 2.00): L-shaped counter, sink under KW2, hob, fridge
     ct = FL + 0.86
     box(f"{name}.k_rear", T, 4.4, FL, 2.0, D - T, ct, M["cabinet_white"], bevel=0.005, **P)
@@ -222,7 +218,7 @@ def _furnish(name, M, P, libs):
     if libs and "potted_plant_02" in libs:
         geo.instance(libs["potted_plant_02"], f"{name}.sitplant", (1.78, 2.18, FL), 0, **P)
     if libs and "potted_plant_01" in libs:
-        geo.instance(libs["potted_plant_01"], f"{name}.bedplant", (5.45, 0.42, FL), 0.6, **P)
+        geo.instance(libs["potted_plant_01"], f"{name}.bedplant", (2.45, 2.5, FL), 0.6, **P)
 
 
 def _main_door(name, M, P, MD):
@@ -307,7 +303,7 @@ def _lights(name, M, P, cutaway):
     warm = (1.0, 0.74, 0.48)
     geo.area_light(f"{name}.L_bed", (3.95, 2.6, top - 0.05), 1.6, 160, warm, **P)
     geo.area_light(f"{name}.L_pantry", (1.1, 3.7, top - 0.05), 0.6, 60, warm, **P)
-    geo.area_light(f"{name}.L_toilet", (6.7, 3.4, top - 0.05), 0.6, 50, warm, **P)
+    geo.area_light(f"{name}.L_toilet", (6.7, 3.4, top - 0.05), 0.8, 190, warm, **P)  # slate walls absorb: keep the bathroom bright
     geo.area_light(f"{name}.L_dress", (6.7, 0.9, top - 0.05), 0.4, 10, warm, **P)
     geo.spot_light(f"{name}.L_sitout", (1.0, 1.2, top - 0.05), 45, 90, warm, **P)
     # wall-washer on the stone pillar (graze from below)
@@ -357,7 +353,7 @@ def _pool_yard(name, M, P, libs):
     for i in range(3):
         x = p["x0"] + (i + 1) * (p["x1"] - p["x0"]) / 4
         box(f"{name}.pl{i}", x - 0.08, p["y1"] - t - 0.01, FL - 0.45, x + 0.08, p["y1"] - t, FL - 0.33, M["pool_light"], **P)
-        geo.point_light(f"{name}.pool_l{i}", (x, p["y1"] - 0.25, FL - 0.4), 70, (0.8, 0.95, 1.0), **P)
+        geo.point_light(f"{name}.pool_l{i}", (x, p["y1"] - 0.25, FL - 0.4), 22, (0.45, 0.85, 1.0), **P)
     # steel ladder at the right end
     for k, dx in enumerate((0.0, 0.45)):
         lx = p["x1"] - 0.55 + dx
@@ -371,7 +367,17 @@ def _pool_yard(name, M, P, libs):
 def _garden_yard(name, M, P, libs):
     x0, x1 = _yard_walls(name, M, P)
     box(f"{name}.lawn", x0 + 0.2, D, 0, x1 - 0.2, YARD_Y1, FL - 0.05, M["grass"], **P)
-    box(f"{name}.patio", 2.2, D, 0, 5.7, D + 1.2, FL, M["coping"], **P)
+    # private garden court: a stone deck across the glass front (same walking height as the pool deck)
+    box(f"{name}.patio", x0 + 0.2, D, 0, x1 - 0.2, D + 1.9, FL, M["coping"], **P)
+    # stepping stones into the lawn
+    for i, (sx, sy) in enumerate(((4.2, D + 2.35), (4.5, D + 2.95), (4.2, D + 3.5))):
+        box(f"{name}.gstone{i}", sx - 0.3, sy - 0.22, FL - 0.06, sx + 0.3, sy + 0.22, FL - 0.02, M["steps"], **P)
+    # outdoor seating: two wicker lounge chairs facing the garden + the table set at the side
+    _wicker_chair(f"{name}.glounge0", 3.3, D + 1.1, 165, M, P)
+    _wicker_chair(f"{name}.glounge1", 5.1, D + 1.1, 195, M, P)
+    box(f"{name}.gtable", 4.0, D + 0.95, FL, 4.45, D + 1.4, FL + 0.42, M["walnut"], bevel=0.02, **P)
+    if libs and "outdoor_table_chair_set_01" in libs:
+        geo.instance(libs["outdoor_table_chair_set_01"], f"{name}.gardenset", (0.75, 6.75, FL), math.radians(90), **P)
     _plants_along(name, x0 + 0.5, x1 - 0.5, YARD_Y1 - 0.35, libs, P)
 
 

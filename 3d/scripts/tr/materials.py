@@ -141,7 +141,7 @@ def water(name="pool_water"):
     if name in _cache:
         return _cache[name]
     m, nt, b, out = _new(name)
-    _setin(b, "Base Color", (0.78, 0.95, 1.0, 1))
+    _setin(b, "Base Color", (0.45, 0.82, 0.86, 1))   # turquoise tint, not milky white
     _setin(b, "Roughness", 0.03)
     _setin(b, "Transmission Weight", 1.0)
     _setin(b, "IOR", 1.333)
@@ -304,8 +304,8 @@ def pool_tile(name="pool_tile"):
     br = nt.nodes.new("ShaderNodeTexBrick")
     br.offset = 0.0
     br.inputs["Scale"].default_value = 20.0
-    br.inputs["Color1"].default_value = (0.22, 0.68, 0.80, 1)
-    br.inputs["Color2"].default_value = (0.30, 0.76, 0.86, 1)
+    br.inputs["Color1"].default_value = (0.08, 0.45, 0.58, 1)
+    br.inputs["Color2"].default_value = (0.12, 0.52, 0.64, 1)
     br.inputs["Mortar"].default_value = (0.75, 0.85, 0.85, 1)
     br.inputs["Mortar Size"].default_value = 0.015
     br.inputs["Brick Width"].default_value = 1.0
@@ -314,7 +314,7 @@ def pool_tile(name="pool_tile"):
     nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
     # faint self-glow stands in for light bouncing around inside the basin (EEVEE has little GI there)
     nt.links.new(br.outputs["Color"], b.inputs["Emission Color"])
-    _setin(b, "Emission Strength", 0.35)
+    _setin(b, "Emission Strength", 0.05)   # Cycles bounces light into the basin itself
     _setin(b, "Roughness", 0.12)
     m.diffuse_color = (0.12, 0.6, 0.75, 1)
     _cache[name] = m
