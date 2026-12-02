@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Journey } from "@/journey/types";
-import { FrameStore, linkSpeed } from "./frameStore";
+import { FrameStore, type Prepared } from "./frameStore";
+import PropertyModel from "./PropertyModel";
 import { DepthStore } from "./depthStore";
-import { ArrowDown, Moon, Sun } from "lucide-react";
+import { ArrowDown, Moon, Play, Sun } from "lucide-react";
 import { WeatherGL, dayWeather, NIGHT, type Weather } from "./weatherGL";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,7 +23,9 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
   const setModeRef = useRef<(m: Mode) => void>(() => {});
   const [mode, setMode] = useState<Mode>("day");
   const progressRef = useRef<HTMLDivElement>(null);
-  const [loaded, setLoaded] = useState(0);
+  const [prep, setPrep] = useState<Prepared | null>(null);
+  const [started, setStarted] = useState(false);
+  const retryRef = useRef<() => void>(() => {});
   const [chapter, setChapter] = useState(0);
 
   useEffect(() => {
@@ -35,15 +38,14 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
 
     const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
     const target = Math.max(innerWidth, innerHeight * (16 / 9)) * dpr();
-    const makeStore = (j: Journey) => {
+    const makeStore = (j: Journey, onPrepared?: (p: Prepared) => void) => {
       const st: FrameStore = new FrameStore(j, target, (i) => {
-        if (st !== store) return;
-        if (Math.abs(i - current) <= journey.previewStride) dirty = true;
-        setLoaded(st.previewCount);
-      });
+        if (st === store && Math.abs(i - current) <= journey.previewStride) dirty = true;
+      }, undefined, onPrepared);
       return st;
     };
-    const dayStore = makeStore(journey);
+    const dayStore = makeStore(journey, setPrep);
+    retryRef.current = () => void dayStore.prepare();
     let nightStore: FrameStore | null = null;
     let store = dayStore;
     let mode: Mode = "day";
@@ -51,8 +53,7 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
     // ---- renderer: WebGL weather when possible, plain 2D otherwise ----
     const gl = WeatherGL.create(canvas);
     const ctx = gl ? null : canvas.getContext("2d", { alpha: false });
-    // the distance maps only feed the light effects: a slow connection spends its bytes on the pictures
-    const depth = gl && journey.depth && linkSpeed() !== "slow" ? new DepthStore(journey, () => (dirty = true)) : null;
+    const depth = gl && journey.depth ? new DepthStore(journey, () => (dirty = true)) : null;
     if (gl && journey.depth) gl.far = journey.depth.far;
 
     // camera positions -> indoors?
@@ -106,7 +107,6 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
         store = nightStore;
       } else store = dayStore;
       store.seek(current);
-      setLoaded(store.previewCount);
       weather = m === "night" ? NIGHT : dayWeather();
       drawnKey = "";
       dirty = true;
@@ -198,6 +198,17 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
     };
   }, [journey]);
 
+  // the section is one screen tall until the walk is started, so the page scrolls past it freely
+  useEffect(() => {
+    if (!started) return;
+    ScrollTrigger.refresh();
+    window.__lenis?.resize?.();
+    const sec = sectionRef.current!;
+    const y = sec.getBoundingClientRect().top + window.scrollY + 2;
+    if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo({ top: y, behavior: "instant" });
+  }, [started]);
+
   const jumpTo = (start: number) => {
     const sec = sectionRef.current;
     if (!sec) return;
@@ -219,14 +230,18 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
     next?.focus({ preventScroll: true });
   };
 
-  const pct = Math.round((loaded / Math.ceil(journey.frames / journey.previewStride)) * 100);
+  const pct = prep ? Math.floor((prep.done / prep.total) * 100) : 0;
+  const finished = !!prep && prep.done === prep.total;
+  // a stray missing frame is covered by its neighbours; more than that is worth another try
+  const ready = finished && prep.failed <= prep.total * 0.03;
+  const mb = prep ? prep.bytes / 1048576 : 0;
 
   return (
     <section
       ref={sectionRef}
       aria-label="Virtual walk-through"
       data-tone="dark"
-      style={{ height: `${journey.frames * journey.vhPerFrame}vh` }}
+      style={{ height: started ? `${journey.frames * journey.vhPerFrame}vh` : "100svh" }}
       className="relative bg-forest"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
@@ -290,21 +305,31 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
           <div ref={progressRef} className="h-full origin-left scale-x-0 bg-white" />
         </div>
 
-        {/* the opening view, in the page itself: it shows before any script has run, until the walk can draw */}
-        {loaded === 0 && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img alt="The road leading to Cottage 01" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover"
-            src={`${journey.path}/${journey.previewWidth}/0001.${journey.ext}${journey.v ? `?v=${journey.v}` : ""}`} />
-        )}
-        {pct < 100 && (
-          <div className="pointer-events-none absolute bottom-8 left-4 rounded-full bg-black/45 px-3 py-1 text-xs text-white/85 backdrop-blur md:left-12">
-            Loading walk {pct}%
+        {/* until the sharp frames are here: a model of the property and the progress, instead of soft pictures */}
+        {!started && (
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-end gap-4 bg-[radial-gradient(ellipse_at_50%_35%,#2c6a3a_0%,#183c1e_55%,#10281a_100%)] px-5 pb-24 pt-[calc(var(--header-h)+12px)] text-center text-white">
+            <PropertyModel className="min-h-0 w-full max-w-5xl flex-1" />
+            <p className="font-display text-3xl font-semibold uppercase leading-tight md:text-4xl">Cottage 01 walk-through</p>
+            <p className="-mt-3 text-[12px] text-white/60">Illustrative model of the property, not to scale</p>
+            <div className="w-full max-w-md">
+              <div role="progressbar" aria-label="Loading the walk-through" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}
+                className="h-2 overflow-hidden rounded-full bg-white/15">
+                <div className="h-full origin-left rounded-full bg-leaf transition-transform duration-300" style={{ transform: `scaleX(${pct / 100})` }} />
+              </div>
+              <p className="mt-2 text-[13px] text-white/80" aria-live="polite">
+                {ready ? "Ready in full quality" : finished ? "Some pictures did not arrive" : `Loading full-quality views · ${pct}%${mb >= 1 ? ` · ${mb.toFixed(0)} MB` : ""}`}
+              </p>
+            </div>
+            <button type="button" disabled={!finished} onClick={() => (ready ? setStarted(true) : retryRef.current())}
+              className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full bg-white px-7 text-[14px] font-semibold uppercase tracking-[0.12em] text-forest transition-opacity disabled:cursor-wait disabled:opacity-45">
+              <Play size={16} aria-hidden /> {finished && !ready ? "Try again" : "Start walk-through"}
+            </button>
           </div>
         )}
 
-        {/* after the opening picture in the page order, so it works while frames are still arriving */}
+        {/* above the loading screen, so it works while pictures are still arriving */}
         <button type="button" onClick={skip}
-          className="absolute bottom-6 right-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[rgba(10,30,18,.7)] px-5 text-[13px] font-semibold uppercase tracking-[0.12em] text-white ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-white hover:text-forest md:right-12">
+          className="absolute bottom-6 right-4 z-20 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[rgba(10,30,18,.7)] px-5 text-[13px] font-semibold uppercase tracking-[0.12em] text-white ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-white hover:text-forest md:right-12">
           Skip walk-through <ArrowDown size={16} aria-hidden />
         </button>
       </div>

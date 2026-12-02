@@ -1,13 +1,5 @@
 import type { Journey } from "@/journey/types";
-import { fetchImage } from "./fetchImage";
-
-/** what the browser says about the connection (Chrome and Android; elsewhere it is measured while loading) */
-export function linkSpeed(): "slow" | "medium" | "fast" {
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection;
-  if (!c) return "fast";
-  if (c.saveData || (c.effectiveType && c.effectiveType !== "4g") || (c.downlink ?? 10) < 2.5) return "slow";
-  return (c.downlink ?? 10) < 7 ? "medium" : "fast";
-}
+import { fetchBlob, fetchImage } from "./fetchImage";
 
 /**
  * Memory-bounded frame streaming for scroll-scrubbed image sequences.
@@ -19,6 +11,8 @@ export function linkSpeed(): "slow" | "medium" | "fast" {
  *   roughly constant (~20 frames) however long the journey is. Re-entering a range
  *   re-fetches from the HTTP cache, which is cheap.
  */
+export type Prepared = { done: number; total: number; failed: number; bytes: number };
+
 export class FrameStore {
   private full = new Map<number, ImageBitmap>();
   private preview = new Map<number, ImageBitmap>();
@@ -28,45 +22,84 @@ export class FrameStore {
   private dir = 1;
   private active = 0;
   private started = false;
-  private times: number[] = [];
-  private concurrency: number;
-  /** width of the sharp frames; steps down when the network turns out to be slow */
-  width: number;
+  /** sharp frames already downloaded (gated walk): decoding them needs no network */
+  private blobs = new Map<number, Blob>();
+  private preparing = false;
+  /** width of the sharp frames: fitted to the screen, never lowered */
+  readonly width: number;
 
   constructor(
     private j: Journey,
     viewportPx: number,
     private onReady: (i: number) => void,
     private opts = { concurrency: 4, behind: 6, ahead: 14, keepBehind: 20, keepAhead: 30 },
+    /** set: every rendered frame is downloaded sharp before the walk is offered */
+    private onPrepared?: (p: Prepared) => void,
   ) {
-    // smallest available width that covers the screen (device pixels), else the largest;
-    // a connection the browser reports as slow starts lower
-    const fit = j.widths.find((w) => w >= viewportPx) ?? j.widths[j.widths.length - 1];
-    const speed = linkSpeed();
-    this.width = speed === "slow" ? j.previewWidth : speed === "medium" ? Math.min(fit, j.widths[0]) : fit;
-    this.concurrency = speed === "fast" ? opts.concurrency : 2;
+    // smallest available width that covers the screen (device pixels), else the largest
+    this.width = j.widths.find((w) => w >= viewportPx) ?? j.widths[j.widths.length - 1];
+  }
+
+  /** downloads every rendered frame (every 3rd; the ones between are interpolations) before the walk starts;
+   *  calling it again retries whatever failed */
+  async prepare() {
+    if (this.preparing || !this.alive) return;
+    this.preparing = true;
+    const stride = this.j.depth?.stride ?? 3;
+    const all: number[] = [];
+    for (let i = 0; i < this.j.frames; i += stride) all.push(i);
+    let done = 0, failed = 0, bytes = 0, k = 0;
+    const worker = async () => {
+      while (this.alive && k < all.length) {
+        const i = all[k++];
+        const blob = this.blobs.get(i) ?? (await fetchBlob(this.url(i, this.width)));
+        if (!this.alive) return;
+        if (blob) {
+          this.blobs.set(i, blob);
+          bytes += blob.size;
+          // the small fallback pictures are cut from the same download
+          if (i % this.j.previewStride === 0 && !this.preview.has(i)) {
+            const small = await createImageBitmap(blob, { resizeWidth: 640, resizeQuality: "medium" }).catch(() => null);
+            if (!this.alive) return small?.close();
+            if (small) this.preview.set(i, small);
+            this.onReady(i);
+          }
+        } else failed++;
+        done++;
+        this.onPrepared?.({ done, total: all.length, failed, bytes });
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    this.preparing = false;
+    this.pump();
+    if (failed <= all.length * 0.03) void this.fill();
+  }
+
+  /** the frames between the rendered ones follow, full size, from the start of the walk onwards */
+  private async fill() {
+    let k = 0;
+    const worker = async () => {
+      while (this.alive && k < this.j.frames) {
+        const i = k++;
+        if (this.blobs.has(i) || this.inflight.has(`${i}`)) continue;
+        const blob = await fetchBlob(this.url(i, this.width));
+        if (this.alive && blob) this.blobs.set(i, blob);
+      }
+    };
+    await Promise.all(Array.from({ length: 3 }, worker));
   }
 
   /** begins downloading; until then nothing is requested */
   start() {
     if (this.started || !this.alive) return;
     this.started = true;
-    void this.loadPreview();
-    this.pump();
+    if (this.onPrepared) void this.prepare();
+    else {
+      void this.loadPreview();
+      this.pump();
+    }
   }
 
-  /** slow sharp frames: take the next smaller size, so the picture keeps up with the scroll */
-  private measure(ms: number) {
-    this.times.push(ms);
-    if (this.times.length < 6) return;
-    const avg = this.times.reduce((a, b) => a + b, 0) / this.times.length;
-    this.times = [];
-    if (avg < 900) return;
-    const smaller = [this.j.previewWidth, ...this.j.widths].filter((w) => w < this.width);
-    if (!smaller.length) return;
-    this.width = Math.max(...smaller);
-    this.concurrency = 2;
-  }
 
   url(i: number, w: number) {
     return `${this.j.path}/${w}/${String(i + 1).padStart(4, "0")}.${this.j.ext}${this.j.v ? `?v=${this.j.v}` : ""}`;
@@ -83,6 +116,11 @@ export class FrameStore {
   best(i: number): { bmp: ImageBitmap; exact: boolean } | null {
     const f = this.full.get(i);
     if (f) return { bmp: f, exact: true };
+    // a sharp neighbour beats a soft exact picture
+    for (let d = 1; d <= 12; d++) {
+      const n = this.full.get(i - d) ?? this.full.get(i + d);
+      if (n) return { bmp: n, exact: false };
+    }
     const s = this.j.previewStride;
     const base = Math.round(i / s) * s;
     for (let d = 0; d <= this.j.frames; d += s) {
@@ -106,6 +144,7 @@ export class FrameStore {
     for (const b of this.preview.values()) b.close();
     this.full.clear();
     this.preview.clear();
+    this.blobs.clear();
   }
 
   private async loadPreview() {
@@ -145,16 +184,28 @@ export class FrameStore {
   private pump() {
     if (!this.alive || !this.started) return;
     for (const i of this.wanted()) {
-      // until the whole walk has a rough picture, sharp frames take only one connection
-      const limit = this.preview.size < 17 ? 1 : this.concurrency;
-      if (this.active >= limit) return;
       const key = `${i}`;
       if (this.full.has(i) || this.inflight.has(key)) continue;
+      const held = this.blobs.get(i);
+      if (held) {
+        this.inflight.add(key);
+        createImageBitmap(held)
+          .catch(() => null)
+          .then((b) => {
+            this.inflight.delete(key);
+            if (!b) return;
+            if (!this.alive || !this.inWindow(i)) return b.close();
+            this.full.set(i, b);
+            this.onReady(i);
+          });
+        continue;
+      }
+      // until the whole walk has a rough picture, sharp frames take only one connection
+      const limit = this.preview.size < 17 ? 1 : this.opts.concurrency;
+      if (this.active >= limit) continue; // later frames may already be downloaded
       this.inflight.add(key);
       this.active++;
-      const asked = performance.now();
       fetchImage(this.url(i, this.width)).then((b) => {
-        if (b) this.measure(performance.now() - asked);
         this.inflight.delete(key);
         this.active--;
         if (!this.alive) return b?.close();
