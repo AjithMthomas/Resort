@@ -3,7 +3,8 @@
 export async function fetchBlob(url: string): Promise<Blob | null> {
   for (const cache of ["force-cache", "reload"] as const) {
     try {
-      const r = await fetch(url, { cache });
+      // a download that hangs is dropped and asked for again, so one stalled file cannot hold up the walk
+      const r = await fetch(url, { cache, signal: AbortSignal.timeout(30000) });
       if (r.ok) return await r.blob();
     } catch {
       // offline: the second try goes to the network
