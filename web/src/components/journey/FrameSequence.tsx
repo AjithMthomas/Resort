@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Journey } from "@/journey/types";
-import { FrameStore } from "./frameStore";
+import { FrameStore, linkSpeed } from "./frameStore";
 import { DepthStore } from "./depthStore";
-import { Moon, Sun } from "lucide-react";
+import { ArrowDown, Moon, Sun } from "lucide-react";
 import { WeatherGL, dayWeather, NIGHT, type Weather } from "./weatherGL";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -51,7 +51,8 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
     // ---- renderer: WebGL weather when possible, plain 2D otherwise ----
     const gl = WeatherGL.create(canvas);
     const ctx = gl ? null : canvas.getContext("2d", { alpha: false });
-    const depth = gl && journey.depth ? new DepthStore(journey, () => (dirty = true)) : null;
+    // the distance maps only feed the light effects: a slow connection spends its bytes on the pictures
+    const depth = gl && journey.depth && linkSpeed() !== "slow" ? new DepthStore(journey, () => (dirty = true)) : null;
     if (gl && journey.depth) gl.far = journey.depth.far;
 
     // camera positions -> indoors?
@@ -101,6 +102,7 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
       mode = m;
       if (m === "night" && journey.night) {
         nightStore ??= makeStore({ ...journey, path: journey.night.path });
+        nightStore.start();
         store = nightStore;
       } else store = dayStore;
       store.seek(current);
@@ -169,12 +171,23 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
 
     window.addEventListener("resize", resize);
     resize();
-    store.seek(0);
-    depth?.seek(0);
+    // the walk is heavy: nothing is downloaded until it is two screens away, so the top of the page loads first
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        dayStore.start();
+        store.seek(current);
+        depth?.seek(current);
+      },
+      { rootMargin: "200% 0px" },
+    );
+    near.observe(sectionRef.current!);
 
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      near.disconnect();
       dayStore.destroy();
       nightStore?.destroy();
       depth?.destroy();
@@ -192,6 +205,18 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
     const y = sec.offsetTop + (start / (journey.frames - 1)) * total + 2;
     if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.6 });
     else window.scrollTo({ top: y, behavior: "smooth" });
+  };
+
+  /** jump past the whole walk to the section that follows it, and take keyboard focus there */
+  const skip = () => {
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const y = sec.getBoundingClientRect().bottom + window.scrollY;
+    if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo({ top: y, behavior: "instant" });
+    const next = (sec.closest("#walk") ?? sec).nextElementSibling as HTMLElement | null;
+    next?.setAttribute("tabindex", "-1");
+    next?.focus({ preventScroll: true });
   };
 
   const pct = Math.round((loaded / Math.ceil(journey.frames / journey.previewStride)) * 100);
@@ -265,16 +290,23 @@ export default function FrameSequence({ journey }: { journey: Journey }) {
           <div ref={progressRef} className="h-full origin-left scale-x-0 bg-white" />
         </div>
 
-        {pct < 100 && (
-          <div className="absolute right-4 top-4 rounded-full bg-black/40 px-3 py-1 text-xs text-white/80 backdrop-blur">
-            Loading {pct}%
-          </div>
-        )}
+        {/* the opening view, in the page itself: it shows before any script has run, until the walk can draw */}
         {loaded === 0 && (
-          <div className="absolute inset-0 grid place-items-center text-sm uppercase tracking-[0.3em] text-white/70">
-            Preparing your walk…
+          // eslint-disable-next-line @next/next/no-img-element
+          <img alt="The road leading to Cottage 01" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover"
+            src={`${journey.path}/${journey.previewWidth}/0001.${journey.ext}${journey.v ? `?v=${journey.v}` : ""}`} />
+        )}
+        {pct < 100 && (
+          <div className="pointer-events-none absolute bottom-8 left-4 rounded-full bg-black/45 px-3 py-1 text-xs text-white/85 backdrop-blur md:left-12">
+            Loading walk {pct}%
           </div>
         )}
+
+        {/* after the opening picture in the page order, so it works while frames are still arriving */}
+        <button type="button" onClick={skip}
+          className="absolute bottom-6 right-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[rgba(10,30,18,.7)] px-5 text-[13px] font-semibold uppercase tracking-[0.12em] text-white ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-white hover:text-forest md:right-12">
+          Skip walk-through <ArrowDown size={16} aria-hidden />
+        </button>
       </div>
     </section>
   );

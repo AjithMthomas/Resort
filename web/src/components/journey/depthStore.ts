@@ -1,4 +1,5 @@
 import type { Journey } from "@/journey/types";
+import { fetchImage } from "./fetchImage";
 
 /** Small windowed loader for the weather distance pass (480 px, one image per rendered frame). */
 export class DepthStore {
@@ -40,10 +41,7 @@ export class DepthStore {
       for (const k of [this.head + o, this.head - o]) {
         if (k < 0 || k >= d.count || this.maps.has(k) || this.inflight.has(k)) continue;
         this.inflight.add(k);
-        fetch(this.url(k), { cache: "force-cache" })
-          .then((r) => (r.ok ? r.blob() : null))
-          .then((bl) => (bl ? createImageBitmap(bl) : null))
-          .catch(() => null)
+        fetchImage(this.url(k))
           .then((bmp) => {
             this.inflight.delete(k);
             if (!bmp) return;
