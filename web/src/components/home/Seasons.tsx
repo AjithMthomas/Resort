@@ -75,8 +75,8 @@ export default function Seasons() {
                 </li>
               ))}
             </ol>
-            <SeasonSound idx={idx} scene={ref} />
             <Link href="/wayanad" className="link !text-white text-[14px] uppercase tracking-[0.14em]">Wayanad through the year <ArrowRight size={17} aria-hidden /></Link>
+            <SeasonSound idx={idx} scene={ref} />
           </div>
         </div>
       </div>
