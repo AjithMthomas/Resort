@@ -13,6 +13,8 @@ export type Journey = {
   path: string;
   ext: "webp" | "avif" | "jpg";
   frames: number;
+  /** cache-buster: bump when the frames behind the same file names are re-encoded */
+  v?: string;
   /** full-quality widths available (ascending); the player picks one per screen */
   widths: number[];
   /** tiny width used as an instant, low-memory fallback while full frames stream in */

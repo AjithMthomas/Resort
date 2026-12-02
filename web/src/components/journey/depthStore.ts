@@ -14,7 +14,7 @@ export class DepthStore {
   ) {}
 
   private url(k: number) {
-    return `${this.j.path}/depth/${String(k + 1).padStart(4, "0")}.webp`;
+    return `${this.j.path}/depth/${String(k + 1).padStart(4, "0")}.webp${this.j.v ? `?v=${this.j.v}` : ""}`;
   }
 
   /** the two depth maps around web frame i and the blend between them */
